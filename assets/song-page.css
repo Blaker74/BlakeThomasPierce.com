@@ -7,3 +7,8 @@
 .song-page p { max-width: 68ch; margin: 1rem 0 1.5rem; line-height: 1.7; }
 .song-page iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #151512; }
 .song-page a { text-decoration: underline; text-underline-offset: .18em; }
+
+.song-page .listen-links { margin: 1.5rem 0; padding: 1rem 1.25rem; border: 1px solid rgba(0,0,0,.18); border-radius: 8px; }
+.song-page .listen-links h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.song-page .listen-links ul { margin: 0; padding-left: 1.2rem; line-height: 1.8; }
+.song-page .listen-links .profile-links { margin: .75rem 0 0; font-size: .95rem; }
