@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<<<<<<< HEAD
   <url><loc>https://blakethomaspierce.com/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://blakethomaspierce.com/about.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://blakethomaspierce.com/books.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://blakethomaspierce.com/three-quarters-green.html</loc><lastmod>2026-12-05</lastmod></url>
-=======
->>>>>>> f17c356 (SEO: unify Blake Pierce entity (Person/MusicGroup/Book JSON-LD), disambiguate from mystery novelist, sharper titles/meta, sitemap lastmod, IndexNow key)
   
   <url><loc>https://blakethomaspierce.com/southeast-missouri-author.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://blakethomaspierce.com/growing-up-in-a-trailer-rural-missouri.html</loc><lastmod>2026-12-05</lastmod></url>
