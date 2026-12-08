@@ -24,3 +24,4 @@
 .song-lyrics .lyrics-credit { border-top: 1px solid currentColor; padding-top: .8rem; font-size: .9rem; }
 .lyrics-index { columns: 18rem; line-height: 1.8; }
 .lyrics-index li { break-inside: avoid; }
+.song-page .song-cover { display: block; width: min(100%, 400px); height: auto; margin: 0 0 1.5rem; }
