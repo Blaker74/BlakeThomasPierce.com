@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bncqcdlzmawlmfworalq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Private Fan Inbox | Blake Thomas Pierce</title>
+<link rel="stylesheet" href="/assets/fan-inbox.css?v=1">
+<script src="/assets/fan-inbox.js?v=1" defer></script>
+</head>
+<body>
+<main>
+<a class="back" href="/">← Back to the website</a>
+<header><p class="tag">Blake Thomas Pierce · Missouri Storyteller</p><h1>Fan Inbox</h1><p>Private notes from listeners and readers.</p></header>
+<section class="panel" id="login-panel" aria-labelledby="login-title">
+<h2 id="login-title">Owner sign-in</h2>
+<p>Use your existing TruckFixHub sign-in. Your password is sent only to the sign-in service.</p>
+<form id="owner-login" method="post">
+<label for="owner-email">Email</label>
+<input id="owner-email" type="email" autocomplete="username" required>
+<label for="owner-password">Password</label>
+<input id="owner-password" type="password" autocomplete="current-password" required>
+<button id="login-button" type="submit" disabled>Sign in</button>
+</form>
+<noscript><p>Enable JavaScript to open the inbox.</p></noscript>
+</section>
+<section id="inbox-panel" aria-labelledby="notes-title" hidden>
+<div class="toolbar"><h2 id="notes-title">Messages</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div></div>
+<ul id="fan-messages" aria-label="Private notes"></ul>
+<button id="load-more" type="button" hidden>Load older notes</button>
+</section>
+<p id="inbox-status" role="status"></p>
+</main>
+</body>
+</html>

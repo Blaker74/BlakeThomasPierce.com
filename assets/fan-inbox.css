@@ -1,0 +1,28 @@
+:root{color-scheme:dark;background:#0b1420;color:#eff5ff;font:400 1rem/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(155deg,#192d44,#0b1420 46%);min-height:100dvh}
+main{width:min(100% - 2rem,44rem);margin:0 auto;padding:1.5rem 0 4rem}
+a{color:#c2d9fb}
+.back{display:inline-block;padding:.4rem 0;text-underline-offset:.25rem}
+header{padding:1.5rem 0 .8rem}
+.tag{margin:0 0 .45rem;color:#bed2eb;font-size:.85rem;font-weight:700;letter-spacing:.03em}
+h1{margin:0;font-size:clamp(2.2rem,8vw,3.4rem);line-height:1.1}
+header>p:last-child,.panel>p{color:#c6d5e9}
+.panel,.note{background:#111f31;border:1px solid #476181;border-radius:.8rem;padding:1rem 1.2rem;margin:.7rem 0}
+h2{margin:.15rem 0;font-size:1.28rem}
+form{max-width:28rem}
+label{font-weight:650;display:block;margin:.65rem 0 .25rem}
+input,button{min-height:44px;font:inherit;border-radius:.4rem}
+input{width:100%;border:1px solid #8298b9;padding:.55rem;background:#0a141f;color:#fff}
+button{background:#c3dbff;color:#0c1b2c;border:1px solid #c3dbff;font-weight:700;padding:.45rem .75rem;cursor:pointer}
+form button{margin-top:1rem}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #b7d4ff;outline-offset:3px}
+.toolbar,.actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.toolbar{justify-content:space-between;margin:.75rem 0}
+#fan-messages{list-style:none;margin:0;padding:0}
+.note h3{font-size:1rem;margin:0;color:#e4eeff;overflow-wrap:anywhere}
+.note .meta{color:#b9cbe5;font-size:.85rem;margin:.25rem 0 .65rem;overflow-wrap:anywhere}
+.note .message{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#inbox-status{color:#c6d5e9;min-height:1.5em}
