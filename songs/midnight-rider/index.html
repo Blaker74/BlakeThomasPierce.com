@@ -64,6 +64,7 @@
 </script>
 <link rel="stylesheet" href="/assets/story-share.css">
 <script src="/assets/story-share.js" defer></script>
+<link rel="stylesheet" href="/assets/fan-notes.css?v=1">
 </head>
 <body>
 <header><a class="wordmark" href="/">Blake Thomas Pierce <span>Missouri Storyteller</span></a><nav aria-label="Main navigation"><a href="/">Home</a> · <a href="/about.html">About Blake</a> · <a href="/#videos">Music videos</a> · <a href="/lyrics.html">Song lyrics</a></nav></header>
@@ -74,6 +75,20 @@
 <p>An official music video by <a href="/about.html">Blake Thomas Pierce, Missouri Storyteller</a>. Lyrics by Blake Thomas Pierce. Music and vocals are AI-assisted.</p>
 <iframe src="https://www.youtube-nocookie.com/embed/V2x23UCp6aU" title="Midnight Rider official music video" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <p><a href="https://youtu.be/V2x23UCp6aU" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></p>
+<details class="fan-note" id="note-midnight-rider">
+<summary>Leave a note about this video</summary>
+<form data-note-topic="midnight-rider" method="post" aria-describedby="note-help-midnight-rider">
+<p id="note-help-midnight-rider">Send a private note to Blake. No account or email needed. <a href="/privacy.html#fan-notes">Privacy</a></p>
+<label for="note-name-midnight-rider">First name or nickname</label>
+<input id="note-name-midnight-rider" name="sender" autocomplete="given-name" maxlength="80" required>
+<label for="note-message-midnight-rider">Your note</label>
+<textarea id="note-message-midnight-rider" name="message" rows="3" maxlength="1600" required></textarea>
+<div class="fan-note-trap" aria-hidden="true" inert><label>Leave blank <input name="company" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" disabled>Send to Blake</button>
+<p class="fan-note-status" role="status" aria-live="polite"></p>
+</form><noscript><p>Turn on JavaScript to send a note.</p></noscript>
+</details>
+
 <section aria-labelledby="story"><h2 id="story">The story behind Midnight Rider</h2>
 <p>The story starts in 1809, beneath the Missouri pines, where a man loses his family. He comes back as a ghost trucker and crosses the country in a midnight-black Peterbilt 379. He stops for diesel, but he never stops looking for the souls of the people he lost.</p>
 <p>The black truck and the driver’s deep blue eyes are the details that make the legend stick. Underneath the ghost story is a man who still hasn’t found his way back to his family.</p>
@@ -81,5 +96,5 @@
 <h2>More stories from Missouri</h2><ul class="related"><li><a href="/songs/mighty-muddy-mississippi/">Mighty Muddy Mississippi</a></li><li><a href="/songs/sikeston/">Sikeston</a></li><li><a href="/songs/copperhead-chevy/">Copperhead Chevy</a></li><li><a href="/#videos">More music videos</a></li></ul>
 </main>
 <footer class="song-footer"><p><a href="/about.html">Blake Thomas Pierce</a> writes songs and books rooted in Southeast Missouri.</p></footer>
-</body>
+<script src="/assets/fan-notes.js?v=1" defer></script></body>
 </html>

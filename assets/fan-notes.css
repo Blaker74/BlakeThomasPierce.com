@@ -1,0 +1,15 @@
+.fan-note{box-sizing:border-box;width:100%;max-width:40rem;min-width:0;margin:1rem 0 0;border:1px solid #547096;border-radius:.7rem;background:#101c2c;color:#eff5ff;text-align:left;font:400 1rem/1.5 system-ui,sans-serif;color-scheme:dark;position:relative}
+.fan-note summary{padding:.65rem .85rem;min-height:44px;box-sizing:border-box;cursor:pointer;color:#e0ecff;font-weight:700;overflow-wrap:anywhere}
+.fan-note[open] summary{border-bottom:1px solid #3e5575}
+.fan-note form,.fan-note noscript p{padding:.8rem .85rem 1rem;margin:0}
+.fan-note form p{font-size:.87rem;color:#c4d2e7;margin:0 0 .75rem}
+.fan-note label{display:block;color:#eff5ff;font-weight:600;font-size:.9rem;margin:.6rem 0 .2rem}
+.fan-note input,.fan-note textarea{box-sizing:border-box;width:100%;max-width:100%;margin:0;border:1px solid #8298b9;border-radius:.35rem;background:#0b1421;color:#fff;padding:.5rem;min-height:44px;font:400 1rem/1.4 system-ui,sans-serif}
+.fan-note textarea{resize:vertical}
+.fan-note button{border:1px solid #bed7ff;border-radius:.4rem;background:#bed7ff;color:#0d1c30;padding:.55rem .8rem;min-height:44px;margin-top:.7rem;font:700 .95rem/1.4 system-ui,sans-serif;cursor:pointer}
+.fan-note button:disabled{opacity:.66;cursor:wait}
+.fan-note :focus-visible{outline:3px solid #a8cdff;outline-offset:3px}
+.fan-note a{color:#d0e2ff;text-decoration:underline}
+.fan-note .fan-note-status{margin:.55rem 0 0;overflow-wrap:anywhere}
+.fan-note .fan-note-status:empty{margin:0}
+.fan-note .fan-note-trap{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
