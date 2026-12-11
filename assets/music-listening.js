@@ -21,9 +21,9 @@
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link) return;
-    if (link.matches('[data-play-sikeston]') && !event.ctrlKey && !event.metaKey &&
+    if (link.matches('[data-play-sikeston], [data-play-featured]') && !event.ctrlKey && !event.metaKey &&
         !event.altKey && !event.shiftKey && !event.defaultPrevented) {
-      const player = document.getElementById('sikeston-player');
+      const player = link.closest('.feature')?.querySelector('.video-frame') || document.getElementById('sikeston-player');
       const poster = player?.querySelector('[data-embed]');
       if (poster) {
         const source = new URL(poster.dataset.embed);
@@ -31,7 +31,7 @@
         source.searchParams.set('autoplay','1');
         source.searchParams.set('playsinline','1');
         const frame = document.createElement('iframe');
-        frame.title = 'Sikeston official music video';
+        frame.title = (player.closest('.feature')?.dataset.songTitle || 'Sikeston') + ' official music video';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         frame.allowFullscreen = true;
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
