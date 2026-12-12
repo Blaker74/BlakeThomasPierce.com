@@ -21,9 +21,9 @@
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href]');
     if (!link) return;
-    if (link.matches('[data-play-sikeston], [data-play-featured]') && !event.ctrlKey && !event.metaKey &&
+    if (link.matches('[data-play-sikeston], [data-play-featured], [data-play-card]') && !event.ctrlKey && !event.metaKey &&
         !event.altKey && !event.shiftKey && !event.defaultPrevented) {
-      const player = link.closest('.feature')?.querySelector('.video-frame') || document.getElementById('sikeston-player');
+      const player = link.closest('.feature, .video-card')?.querySelector('.video-frame') || document.getElementById('sikeston-player');
       const poster = player?.querySelector('[data-embed]');
       if (poster) {
         const source = new URL(poster.dataset.embed);
@@ -31,7 +31,7 @@
         source.searchParams.set('autoplay','1');
         source.searchParams.set('playsinline','1');
         const frame = document.createElement('iframe');
-        frame.title = (player.closest('.feature')?.dataset.songTitle || 'Sikeston') + ' official music video';
+        frame.title = poster.dataset.videoTitle || (titleFor(player) || 'Music') + ' official music video';
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
         frame.allowFullscreen = true;
         frame.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -74,4 +74,28 @@
   });
   document.querySelectorAll('#videos iframe').forEach(bind);
   setInterval(() => document.querySelectorAll('#videos iframe[src]').forEach(listen),3000);
+
+  const search = document.getElementById('apple-catalog-search');
+  const input = document.getElementById('apple-song-search');
+  const count = document.getElementById('apple-song-count');
+  const clear = document.getElementById('apple-search-clear');
+  const normalize = value => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  const songs = [...document.querySelectorAll('#apple-song-list > article')]
+    .map(card => [card, normalize(card.querySelector('h2')?.textContent || '')]);
+  if (search && input && count && clear && songs.length) {
+    const filter = () => {
+      const query = normalize(input.value);
+      let total = 0;
+      for (const [card, title] of songs) {
+        card.hidden = !title.includes(query);
+        if (!card.hidden) total++;
+      }
+      count.textContent = total ? total + (total === 1 ? ' song' : ' songs') : 'No matching songs. Try part of the title.';
+      clear.disabled = input.value === '';
+    };
+    input.addEventListener('input', filter);
+    clear.addEventListener('click', () => { input.value = ''; filter(); input.focus(); });
+    filter();
+    search.hidden = false;
+  }
 })();
