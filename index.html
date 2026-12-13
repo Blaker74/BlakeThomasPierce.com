@@ -653,11 +653,10 @@
 </div>
 </div>
 </section>
-<section id="apple-music" class="site-page" hidden><span class="label">Blake Pierce · BTP Records</span><h1>Apple Music</h1><div class="catalog-top"><a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429">Open artist page ↗</a><a href="/releases.html">Browse covers &amp; lyrics →</a></div>
-<div id="mood-picker" hidden>
+<section id="apple-music" class="site-page" hidden><span class="label">Blake Pierce · BTP Records</span><h1>Apple Music</h1><div id="mood-picker" hidden>
   <div>
     <span class="label">Blake’s jukebox</span>
-    <h2 id="mood-question"><label for="mood-words">How are you feeling today?</label></h2>
+    <h2 id="mood-question"><label for="mood-words">Describe your feelings to find your song list</label></h2>
     <textarea id="mood-words" rows="3" maxlength="500" autocomplete="off" spellcheck="false" aria-describedby="mood-help" placeholder="I’ve had a long week. I miss home and could use a little peace."></textarea>
     <p id="mood-help">Tell me what’s on your mind or how you’d like to feel. Your words stay on this page.</p>
     <div class="mood-actions"><button type="button" id="mood-find">Find my songs</button><button type="button" id="mood-reset">Start over</button></div>
@@ -668,6 +667,7 @@
     <div id="mood-picks"></div>
   </div>
 </div>
+<div class="catalog-top"><a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429">Open artist page ↗</a><a href="/releases.html">Browse covers &amp; lyrics →</a></div>
 <div class="catalog-search" id="apple-catalog-search" role="search" aria-label="Apple Music song catalog" hidden><label for="apple-song-search">Find a song</label><div class="catalog-controls"><input type="search" id="apple-song-search" placeholder="Type a song title" autocomplete="off" aria-controls="apple-song-list"><button id="apple-search-clear" type="button" disabled>Clear</button></div><p id="apple-song-count" role="status"></p></div>
 <div class="grid tracks" id="apple-song-list"><article class="video-card" id="copperhead-chevy-apple"><img src="/assets/release-covers/copperhead-chevy.webp" alt="" loading="lazy"><h2>Copperhead Chevy</h2> <span class="fan-favorite-badge">Fan Favorite</span><p class="song-description">An outlaw country story about a Chevy with a copperhead on the hood.</p><a href="https://music.apple.com/us/album/copperhead-chevy/6843148239?i=6843148240" target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a><p><a href="/songs/copperhead-chevy/">Song story</a></p></article>
 <article class="video-card"><img src="/assets/release-covers/run-black-bird.webp" alt="" loading="lazy"><h2>Run Black Bird</h2><p class="song-description">A high-octane tribute to the legendary black Trans Am, the Bandit, and the freedom of the open road.</p><a href="https://music.apple.com/us/album/run-black-bird/6840802108?i=6840802109" target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a><p><a href="/songs/run-black-bird/">Song story</a></p></article>
@@ -733,4 +733,4 @@
  catch{try{await count(false)}catch{el.textContent='Temporarily unavailable'}}
 })();
 </script></footer>
-<script>(function(){const pages=[...document.querySelectorAll('.site-page')];function route(){if(location.hash==='#music')history.replaceState(null,'','#apple-music');const hash=location.hash.slice(1)||'home';const target=document.getElementById(hash);const page=target?.closest('.site-page')||pages[0];pages.forEach(p=>p.hidden=p!==page);document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelectorAll('#videos iframe').forEach(f=>{if(page.id!=='videos'){if(f.hasAttribute('src')){const src=new URL(f.getAttribute('src'),location.href);src.searchParams.delete('autoplay');f.dataset.src=src.href;f.removeAttribute('src')}}else if(f.dataset.src){f.setAttribute('src',f.dataset.src);delete f.dataset.src}});if(target&&target!==page&&hash!=='main')target.scrollIntoView();else window.scrollTo(0,0)}window.addEventListener('hashchange',route);route()})();</script><script src="/assets/music-listening.js?v=20261213-words" defer></script><script src="/assets/fan-notes.js?v=1" defer></script></body></html>
+<script>(function(){const pages=[...document.querySelectorAll('.site-page')];function route(){if(location.hash==='#music')history.replaceState(null,'','#apple-music');const hash=location.hash.slice(1)||'home';const target=document.getElementById(hash);const page=target?.closest('.site-page')||pages[0];pages.forEach(p=>p.hidden=p!==page);document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelectorAll('#videos iframe').forEach(f=>{if(page.id!=='videos'){if(f.hasAttribute('src')){const src=new URL(f.getAttribute('src'),location.href);src.searchParams.delete('autoplay');f.dataset.src=src.href;f.removeAttribute('src')}}else if(f.dataset.src){f.setAttribute('src',f.dataset.src);delete f.dataset.src}});if(target&&target!==page&&hash!=='main')target.scrollIntoView();else window.scrollTo(0,0)}window.addEventListener('hashchange',route);route()})();</script><script src="/assets/music-listening.js?v=20261213-find-songs" defer></script><script src="/assets/fan-notes.js?v=1" defer></script></body></html>
