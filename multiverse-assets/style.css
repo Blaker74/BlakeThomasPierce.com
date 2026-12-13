@@ -185,3 +185,4 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .jukebox-console form input{width:100%}
 }
 .jukebox-cabinet .jukebox-coin{background:var(--chrome);border-color:#e3ceb0;color:#20150e;text-shadow:0 1px #fff4d6a1}
+#jukebox-audio{display:block;width:min(100%,20rem);min-height:48px}

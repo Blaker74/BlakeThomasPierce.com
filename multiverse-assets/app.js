@@ -49,7 +49,7 @@ get('world-welcome').onclick=()=>voice.paused?playWelcome(true):voice.pause();
 get('volume').oninput=event=>{voice.volume=Number(event.target.value);if(audioMix)audioMix.gain.value=voice.volume;};
 // Browsers that block audible autoplay can start the song on a normal first tap.
 document.addEventListener('click',event=>{
-  if(entranceStarted||!voice.paused||event.target.closest('#voice,#welcome,#entrance-song-toggle'))return;
+  if(entranceStarted||!voice.paused||event.target.closest('#voice,#welcome,#entrance-song-toggle,#jukebox'))return;
   playWelcome(true);
 },{capture:true,once:true});
 function context(){
@@ -249,8 +249,20 @@ dialog.addEventListener('close',()=>{
 });
 get('mode').onclick=()=>{lite=!lite;renderScene();};
 for(const button of document.querySelectorAll('[data-move]'))button.onclick=()=>scene?.move(button.dataset.move);
+const jukeboxAudio=get('jukebox-audio');
+jukeboxAudio.addEventListener('play',()=>{
+  voice.pause();
+  get('juke-status').textContent='Playing the song preview.';
+});
+jukeboxAudio.addEventListener('ended',()=>{
+  get('juke-status').textContent='Preview ended. Play it again or open the full song on Apple Music.';
+});
+jukeboxAudio.addEventListener('error',()=>{
+  get('juke-status').textContent='The preview couldn’t load. You can open the full song on Apple Music.';
+});
+voice.addEventListener('play',()=>jukeboxAudio.pause());
 function selectSong(code){
-  if(!credit){get('juke-status').textContent='Insert a free quarter first.';return;}
+  if(!credit){get('juke-status').textContent='Insert a free quarter first.';get('coin').focus();return;}
   const song=songs.get(code);
   if(!song){get('juke-status').textContent='Choose a listed code. Your quarter is still good.';return;}
   credit=false;get('coin').disabled=false;get('credit').textContent='NOW SELECTED · '+code;
@@ -258,7 +270,22 @@ function selectSong(code){
   get('record').hidden=!song.cover;
   if(song.cover){get('record').src=song.cover;get('record').alt=song.title+' album cover';}
   get('listen').hidden=false;get('listen').href=song.url;get('listen').target='_blank';get('listen').rel='noopener';
-  get('juke-status').textContent='Drop in another quarter to change records.';tone(98,.16,'triangle',.14);
+  jukeboxAudio.pause();
+  jukeboxAudio.hidden=!song.preview;
+  if(!song.preview){
+    jukeboxAudio.removeAttribute('src');
+    jukeboxAudio.load();
+    get('juke-status').textContent='This record is available on Apple Music.';
+    return;
+  }
+  voice.pause();
+  jukeboxAudio.src=song.preview;
+  get('juke-status').textContent='Loading the song preview…';
+  jukeboxAudio.play().catch(error=>{
+    if(error.name!=='AbortError'&&jukeboxAudio.src===song.preview){
+      get('juke-status').textContent='Tap Play under the record to hear the preview, or open it on Apple Music.';
+    }
+  });
 }
 get('coin').onclick=()=>{
   credit=true;get('coin').disabled=true;get('credit').textContent='1 CREDIT';

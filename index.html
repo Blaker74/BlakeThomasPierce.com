@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://blakethomaspierce.com/"><meta property="og:url" content="https://blakethomaspierce.com/"><meta property="og:image" content="https://blakethomaspierce.com/multiverse-/multiverse-assets/crossroads-demons.webp"><meta name="description" content="Explore the BTP Multiverse, an interactive Missouri universe of songs and stories by Blake Thomas Pierce."><meta property="og:title" content="BTP Multiverse | Blake Thomas Pierce"><meta property="og:description" content="Twelve portals into the songs and stories of the Missouri Storyteller."><meta name="theme-color" content="#111415"><title>BTP Multiverse | Missouri Storyteller</title><link rel="stylesheet" href="/multiverse-assets/style.css?v=jukebox-cabinet"><script defer src="/multiverse-assets/catalog.js"></script><script defer src="/multiverse-assets/worlds.js?v=front-page"></script><script defer src="/multiverse-assets/app.js?v=homepage-cleanup"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-WD2VJQM3X4"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://blakethomaspierce.com/"><meta property="og:url" content="https://blakethomaspierce.com/"><meta property="og:image" content="https://blakethomaspierce.com/multiverse-/multiverse-assets/crossroads-demons.webp"><meta name="description" content="Explore the BTP Multiverse, an interactive Missouri universe of songs and stories by Blake Thomas Pierce."><meta property="og:title" content="BTP Multiverse | Blake Thomas Pierce"><meta property="og:description" content="Twelve portals into the songs and stories of the Missouri Storyteller."><meta name="theme-color" content="#111415"><title>BTP Multiverse | Missouri Storyteller</title><link rel="stylesheet" href="/multiverse-assets/style.css?v=jukebox-playback"><script defer src="/multiverse-assets/catalog.js?v=jukebox-playback"></script><script defer src="/multiverse-assets/worlds.js?v=front-page"></script><script defer src="/multiverse-assets/app.js?v=jukebox-playback"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-WD2VJQM3X4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WD2VJQM3X4');</script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a href="#" class="brand" aria-label="BTP Multiverse home">BTP <span>MULTIVERSE</span></a><nav aria-label="Main navigation"><a href="#jukebox">Jukebox</a><a href="#screening">Videos</a><a href="#archive">Books &amp; stories</a><a href="https://beta.once.app/login" target="_blank" rel="noopener" aria-label="ONCE daily analytics, sign-in required, opens in a new tab">ONCE Analytics</a></nav></header>
@@ -13,7 +13,8 @@
       <span class="jukebox-emblem">BTP <small>RECORDS</small></span>
       <div class="jukebox-record-window"><img id="record" hidden alt=""></div>
       <h3 id="song">Pick a record</h3>
-      <a id="listen" hidden>Play on Apple Music</a>
+      <audio id="jukebox-audio" controls playsinline preload="none" aria-label="Selected record preview" hidden></audio>
+      <a id="listen" hidden>Full song on Apple Music</a>
     </div>
   </div>
   <div class="jukebox-console">
@@ -21,7 +22,7 @@
     <p id="credit" class="label jukebox-credit" role="status">0 CREDITS</p>
     <form id="selection"><label for="code">Selection code</label><div class="actions"><input id="code" placeholder="A11" maxlength="6" required><button type="submit">Select</button></div></form>
   </div>
-  <p id="juke-status" role="status">One imaginary quarter per selection.</p>
+  <p id="juke-status" role="status">Insert a free quarter, then tap a song or enter its code to hear a preview.</p>
   <div id="tracks" aria-label="Song selections"></div>
   <div class="jukebox-speaker" aria-hidden="true"></div>
 </div></section>
