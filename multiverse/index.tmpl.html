@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BTP Multiverse | Blake Pierce, Missouri Storyteller</title>
+<meta name="description" content="Step into 1865 Sikeston, Missouri and walk through glowing doorways into the worlds of Blake Thomas Pierce’s songs: Cry, Midnight Rider, Thunder Roll Over Me and more. Play the BTP Jukebox and meet the characters.">
+<link rel="canonical" href="https://blakethomaspierce.com/multiverse/">
+<link rel="icon" href="/assets/btp-records.svg" type="image/svg+xml">
+<meta name="theme-color" content="#120c08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Blake Thomas Pierce">
+<meta property="og:title" content="BTP Multiverse — Don’t just hear my stories. Live them.">
+<meta property="og:description" content="An interactive 3D Missouri universe built from the songs of Blake Pierce, Missouri Storyteller.">
+<meta property="og:url" content="https://blakethomaspierce.com/multiverse/">
+<meta property="og:image" content="https://blakethomaspierce.com/multiverse/assets/main-street-1865.webp">
+<meta property="og:image:width" content="1600"><meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/multiverse/assets/main-street-1865-800.webp" media="(max-width: 800px)">
+<link rel="preload" as="image" href="/multiverse/assets/main-street-1865.webp" media="(min-width: 801px)">
+<link rel="stylesheet" href="/multiverse/multiverse.css?v=2">
+<script type="application/ld+json">
+@@JSONLD@@
+</script>
+<script type="module" src="/multiverse/js/app.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#seo-atlas">Skip to the list of song worlds</a>
+<canvas id="world" aria-label="3D view of Sikeston, Missouri in 1865. Use the World list button for an accessible list of every place." role="img"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<section id="entrance" aria-labelledby="ent-title">
+  <div class="kicker">BTP Records presents</div>
+  <h1 id="ent-title">BTP Multiverse</h1>
+  <p class="tag">Blake Pierce · Missouri Storyteller<br><em>Don’t just hear my stories. Live them.</em></p>
+  <button id="enter" type="button">Enter My World</button>
+  <p class="ent-small ai-disclosure">Music and vocals are AI-assisted; lyrics written by Blake Thomas Pierce.</p>
+  <p class="ent-small">Sound on · Main Street, Sikeston, 1865 · <a href="/">Classic site</a></p>
+  <p id="mode-note" class="ent-small"></p>
+</section>
+
+<header id="hud">
+  <h2 id="hud-title" tabindex="-1">Sikeston, Missouri<small>Spring · 1865</small></h2>
+  <nav class="controls" aria-label="Multiverse controls">
+    <button id="home-btn" type="button" hidden>← Main Street</button>
+    <button id="open-atlas" type="button">World list</button>
+    <button id="open-jukebox" type="button">Jukebox</button>
+    <button id="open-library" type="button">Library</button>
+    <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+    <label class="vol"><span class="sr">Volume</span><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+    <button id="cc" type="button" aria-pressed="true" title="Captions for Blake’s welcome">CC</button>
+    <button id="mode-toggle" type="button">Lite view</button>
+    <a href="/" class="classic">Classic site</a>
+  </nav>
+</header>
+<p id="hint" class="hint3d">Drag to look · W/S or ▲▼ to walk · Tap a glowing doorway to travel</p>
+<p id="hover" aria-hidden="true"></p>
+<p id="narration" role="status" aria-live="polite"></p>
+<div id="caption" aria-live="off"></div>
+<button id="skip-voice" type="button" class="mini">Skip welcome</button>
+<div class="walkpad" aria-hidden="true"><button id="walk-f" type="button" tabindex="-1">▲</button><button id="walk-b" type="button" tabindex="-1">▼</button></div>
+<p id="loading" hidden>Building Main Street…</p>
+<audio id="voice" preload="none" src="/multiverse/assets/blake-welcome.m4a" crossorigin="anonymous"></audio>
+
+<main id="seo-atlas" aria-labelledby="atlas-h">
+  <div class="lite-hero"><img src="/multiverse/assets/main-street-1865-800.webp" srcset="/multiverse/assets/main-street-1865-800.webp 800w, /multiverse/assets/main-street-1865.webp 1600w" sizes="100vw" width="1600" height="900" alt="Main Street in Sikeston, Missouri, 1865, with wooden sidewalks, horses and a riverboat in the distance" decoding="async"></div>
+  <h2 id="atlas-h">Every song is a doorway</h2>
+  <p>Pick a world to hear the song, watch the video and meet the characters.</p>
+  <p class="ai-disclosure">Music and vocals are AI-assisted; lyrics written by Blake Thomas Pierce.</p>
+  <ol class="static-atlas">
+@@ATLAS@@
+  </ol>
+  <h3>Hear Blake’s welcome</h3>
+  <details><summary>Read the welcome transcript</summary><p>@@TRANSCRIPT@@</p><p class="small">Auto-transcribed from Blake’s recording.</p></details>
+  <p><a href="/btp-multiverse/">Meet the characters</a> · <a href="/#apple-music">Blake’s Jukebox</a> · <a href="/music-videos.html">Music videos</a> · <a href="/books.html">Books</a> · <a href="/">Classic site</a></p>
+</main>
+
+<dialog id="atlas" aria-labelledby="atlas-title"><button class="x" data-close aria-label="Close">×</button><h2 id="atlas-title">World list · <span id="atlas-count"></span> song worlds</h2><ul id="atlas-list" class="atlas-list"></ul></dialog>
+<dialog id="world-panel" aria-labelledby="world-title"><button class="x" data-close aria-label="Close">×</button><h2 id="world-title"></h2><div id="world-body"></div></dialog>
+<dialog id="talk" aria-labelledby="talk-name"><button class="x" data-close aria-label="Close">×</button><div class="talk-head"><img id="talk-img" width="72" height="72" alt=""><div><h2 id="talk-name"></h2><p id="talk-sub"></p></div></div><p id="talk-note" class="small"></p><div id="talk-body" aria-live="polite"></div></dialog>
+<dialog id="library" aria-labelledby="lib-title"><button class="x" data-close aria-label="Close">×</button><h2 id="lib-title">The Storyteller’s Library</h2><p class="small">Books, stories, videos and characters. Penny candy not included.</p><ul id="library-list" class="lib"></ul><p id="library-stream" class="stream"></p></dialog>
+<dialog id="jukebox-dlg" aria-labelledby="jb-h">
+  <button class="x" data-close aria-label="Close">×</button>
+  <div id="jukebox">
+    <div class="jb-arch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 id="jb-h">BTP Jukebox</h2>
+    <p class="jb-sub">Blake Pierce only · One free virtual quarter per song</p>
+    <p class="ai-disclosure jb-disc">Music and vocals are AI-assisted; lyrics written by Blake Thomas Pierce.</p>
+    <div id="jb-display" class="jb-display" aria-hidden="true">INSERT QUARTER</div>
+    <button id="jb-coin" type="button" class="jb-coin"><span aria-hidden="true">🪙</span> Insert quarter</button>
+    <div class="jb-pad"><div id="jb-letters" class="keys" role="group" aria-label="Letter"></div><div id="jb-numbers" class="keys" role="group" aria-label="Number"></div></div>
+    <div id="jb-now" class="jb-now" hidden><img id="jb-cover" width="200" height="200" alt=""><div><p class="eyebrow">Now playing</p><h3 id="jb-title"></h3><div id="jb-links" class="actions"></div></div></div>
+    <div id="jb-player" class="jb-player"></div>
+    <p id="jb-status" role="status" class="small"></p>
+    <ol id="jb-strips" class="jb-strips" aria-label="Song list"></ol>
+  </div>
+</dialog>
+<noscript><style>#entrance,#hud,#world{display:none}#seo-atlas{display:block!important}</style></noscript>
+</body>
+</html>
