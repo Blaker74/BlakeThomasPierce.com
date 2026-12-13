@@ -1,0 +1,50 @@
+#apple-music{padding:26px 0 48px}
+.jb{--cream:#ffefcc;--mint:#89fff1;--steel:linear-gradient(#f9ffff,#89999b 33%,#394951 48%,#d4d6c5 75%,#858a86);--wood:repeating-linear-gradient(87deg,#3c1111 0,#7b2e1f 5px,#481413 13px,#351012 20px);max-width:870px;margin:auto;color:var(--cream);isolation:isolate}
+.jb [hidden]{display:none!important}
+.jb button,.jb a{cursor:pointer;touch-action:manipulation}
+.jb :focus-visible{outline:3px solid white;outline-offset:4px}
+.jb-crown{text-align:center;position:relative;padding:44px 0 21px;background:repeating-radial-gradient(circle at 50% 110%,#191516 0 3px,#2b1d1a 4px 5px);margin:0 22px;border:5px solid #ffe299;border-bottom:0;border-radius:50% 50% 0 0/82% 82% 0 0;box-shadow:0 -2px 8px #ffbd4a,0 -6px 0 1px #a52b16,0 -9px 0 3px #ff6451,0 -12px 12px #ff362f,0 -16px 0 4px #371317,0 -19px 0 4px #7cbcc2,0 -21px 12px #28f7ef}
+.jb-brand,.jb-local,#jb-light,.jb-controls label{font:bold 12px/1.45 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.jb-brand{color:#ffc77e}
+.jb h1{font:italic bold clamp(34px,7vw,72px)/1.08 Georgia,serif;letter-spacing:-.055em;margin:5px 0;color:#fff8e1;text-shadow:0 0 5px #ff753d,0 0 19px #fa3121,0 4px 0 #811926}
+.jb-local,#jb-light{color:var(--mint);text-shadow:0 0 10px #1ad0be}
+.jb-console{position:relative;background:linear-gradient(90deg,#1e0c0c,#ffae24 1%,#fff7ac 2%,#fc6a20 3%,transparent 4% 96%,#fc6a20 97%,#fff7ac 98%,#ffae24 99%,#1e0c0c),var(--wood);padding:16px 5.5% 22px;border-radius:22px 22px 45px 45px;border:5px solid #96acac;box-shadow:0 5px 0 #35474a,0 20px 44px #0009,inset 0 5px 0 #fff9,inset 0 -7px 0 #16090b}
+.jb-stage{background:linear-gradient(145deg,#263942 0%,#0a161a 40%,#031215);box-shadow:inset 0 3px 18px #000,0 3px 0 #16070b;border:4px double #a3b8b6;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:5%;padding:17px;scroll-margin-top:12px}
+.jb-art{width:32%;max-width:208px;aspect-ratio:1;position:relative;flex:none}
+.jb-disc{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#fff0,#fff2,#fff0 30%,#fff0 48%,#fff2,#fff0 75%),repeating-radial-gradient(#06080b 0 2px,#292b30 3px 4px);border:2px solid #55575b;box-shadow:0 6px 14px #000a}
+.jb-disc b{border-radius:50%;width:43%;aspect-ratio:1;background:radial-gradient(#111 6%,#b52a20 7% 63%,#ffe1ac 64% 66%,#b52a20 67%);text-align:center;padding-top:4%;font:italic bold clamp(11px,2vw,19px) Georgia}
+#jb-cover{width:100%;height:100%;position:relative;object-fit:contain;display:block;box-shadow:0 6px 20px #0009;border-radius:4px}
+.jb-info{flex:1;max-width:390px;min-width:0}
+.jb h2{font:bold clamp(21px,3.8vw,40px)/1.03 Georgia;margin:8px 0;text-wrap:balance}
+.jb p{margin:6px 0;color:#f0e3cf;line-height:1.35}
+#jb-listen,.jb-controls button,.jb-banks button{font:800 16px/1.2 system-ui;text-align:center;text-decoration:none;min-height:45px;border-radius:8px;padding:11px 13px;color:#211517;background:linear-gradient(#fffbed,#ead2a1);box-shadow:0 4px 0 #88613a,0 6px 7px #0009;border:1px solid #fdf1cf;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+#jb-listen,.jb-banks button[aria-pressed=true]{background:linear-gradient(#c1fff4,#61dad5);border-color:#d6fffa;color:#10272b;box-shadow:0 3px 0 #35736e,0 0 14px #35e0e259}
+.jb-controls{display:flex;justify-content:center;align-items:center;gap:6%;padding:16px 10px;margin-top:12px;background:#170d0beb;border-block:2px solid #ab8157}
+.jb-controls label{display:block;margin-bottom:4px;font-size:10px}
+#jb-form>div{display:flex;gap:6px}
+#jb-code{box-sizing:border-box;width:5ch;min-width:85px;padding:5px;background:#080e0c;color:#90ffdf;border:2px inset #7b8989;text-align:center;border-radius:5px;font:bold 25px monospace;text-transform:uppercase}
+#jb-code::placeholder{color:#96a7a2}
+#jb-coin{background:linear-gradient(#ca3a30,#8c1914);color:white;border-color:#fc8061;box-shadow:0 4px 0 #640e09,0 0 16px #ff52343b}
+#jb-coin span{display:grid;place-items:center;border-radius:50%;width:46px;height:46px;flex:none;background:var(--steel);color:#222;text-shadow:0 1px #fff;border:3px double #fef6df;box-shadow:0 2px 8px #0009;font:bold 19px Georgia}
+#jb-coin:disabled{background:#275551;box-shadow:none;border-color:#72dfcf;cursor:default}
+#jb-message{text-align:center;background:#280e10;padding:8px;font-size:15px;margin:0 0 12px}
+.jb-banks{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+.jb-banks button{flex:1;max-width:150px;font-size:20px}
+.jb-banks small{font-size:12px}
+.jb-strips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px;background:#241619;padding:9px;border:4px ridge #b5c1bb;border-radius:9px}
+.jb-strips a{display:flex;align-items:stretch;min-height:46px;gap:8px;color:#291d15;background:linear-gradient(#f9e8c3,#fffcdf 46%,#e9d2a9);border-radius:3px;font:700 16px/1.15 Georgia,serif;text-decoration:none;box-shadow:inset 0 0 0 2px #c8a979}
+.jb-strips b{display:grid;place-items:center;color:#fff8da;background:#90241f;font:700 17px monospace;padding:6px}
+.jb-strips span{align-self:center;padding:6px 6px 6px 0}
+.jb-strips a[aria-current],.jb-strips a:hover{background:#b6fff0;box-shadow:inset 0 0 0 2px #44c4b8}
+.jb-strips a[aria-current] b{background:#065c5b}
+.jb-grille{display:grid;place-items:center;border-radius:8px 8px 25px 25px;border:5px ridge #cab994;margin-top:12px;height:78px;background:repeating-linear-gradient(45deg,#d7b67577 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,#d7b67577 0 2px,transparent 2px 9px),#20150e}
+.jb-grille b{background:#671710;border:2px solid #e2b579;border-radius:50%;padding:6px 25px;font:italic bold 23px Georgia}
+@media(prefers-reduced-motion:no-preference){.jb-paid #jb-coin span{animation:drop-quarter .45s ease-in-out}.jb #jb-cover{animation:lift-sleeve .32s ease-out}@keyframes drop-quarter{50%{transform:translateY(9px) rotateY(90deg) scale(.4)}}@keyframes lift-sleeve{from{opacity:.1;transform:translateY(13px) rotate(-5deg)}}}
+@media(max-width:620px){
+ .jb-crown{padding:27px 0 12px}.jb-brand,.jb-local,#jb-light{font-size:10px;letter-spacing:.07em}
+ .jb-console{padding:10px 4.6% 17px;border-width:3px}.jb-stage{padding:10px;gap:10px}.jb-art{width:36%}.jb p,#jb-message{font-size:14px}
+ #jb-listen{font-size:14px;padding:8px}.jb-controls{gap:10px;padding:10px 6px;flex-wrap:wrap}
+ #jb-coin{font-size:14px;gap:5px;padding:7px;max-width:124px}#jb-coin span{width:36px;height:36px;font-size:15px}
+ #jb-code{min-width:60px;font-size:20px}.jb-controls button,.jb-banks button{padding:8px;font-size:15px}
+ .jb-strips{grid-template-columns:1fr;padding:5px}.jb-strips a{font-size:16px}
+}
