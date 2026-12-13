@@ -17,7 +17,7 @@ function playWelcome(withMusic=false){
   }else if(!voice.paused)return;
   const request=++voicePending;
   voice.play().catch(()=>{
-    if(request===voicePending){get('voice-status').textContent='Tap ▶ on the audio player beneath the entrance buttons.';syncSoundButtons();}
+    if(request===voicePending)get('voice-status').textContent='Tap Play on the audio player to hear Sikeston.';
   });
 }
 function syncWelcomeButtons(){
@@ -25,13 +25,15 @@ function syncWelcomeButtons(){
   get('welcome').textContent=!voice.paused&&!entrance?'Pause Blake’s welcome':'Hear Blake’s welcome';
   get('world-welcome').textContent=voice.paused?'Play entrance audio':'Pause entrance audio';
   if(ambientGain)ambientGain.gain.value=voice.paused?.075:.013;
-  syncSoundButtons();
+
 }
 voice.addEventListener('play',()=>{
   get('voice-status').textContent='';
+  sound=true;
+  noise();
   syncWelcomeButtons();
 });
-for(const event of ['ended','pause'])voice.addEventListener(event,syncWelcomeButtons);
+for(const event of ['ended','pause'])voice.addEventListener(event,()=>{sound=false;noise();syncWelcomeButtons();});
 get('welcome').onclick=()=>{
   if(!voice.paused&&voice.hasAttribute('src'))voice.pause();
   else playWelcome();
@@ -63,26 +65,6 @@ function noise(){
   ambientGain=audio.createGain();ambientGain.gain.value=voice.paused?.075:.013;
   ambient.connect(f);f.connect(ambientGain);ambientGain.connect(audioMix);ambient.start();
 }
-function syncSoundButtons(){
-  const active=sound||(!voice.paused&&!voice.muted&&voice.volume>0);
-  for(const id of ['sound','world-sound'])get(id).textContent=active?'Turn sound off':'Turn sound on';
-  for(const button of document.querySelectorAll('.sound-button'))button.dataset.active=String(active);
-}
-voice.addEventListener('volumechange',syncSoundButtons);
-for(const id of ['sound','world-sound'])get(id).onclick=()=>{
-  const active=sound||(!voice.paused&&!voice.muted&&voice.volume>0);
-  sound=!active;
-  if(sound){
-    playWelcome(true);
-  }else{
-    ++voicePending;
-    voice.pause();
-    if('speechSynthesis' in window)speechSynthesis.cancel();
-  }
-  noise();
-  syncSoundButtons();
-};
-syncSoundButtons();
 const three=()=>new Promise((resolve,reject)=>{
   if(window.THREE){resolve();return;}
   const script=document.createElement('script');
