@@ -6,13 +6,13 @@ const dialog = get('world');
 let audioMix;
 let current, scene, sceneEpoch=0, lite=reduced, credit=false, sound=false, audio, ambient, ambientGain, voicePending=0;
 const voice=get('voice');
-function playWelcome(withBirdsong=false){
+function playWelcome(withMusic=false){
   const wasEntrance=!voice.hasAttribute('src');
-  voice.loop=withBirdsong;
+  voice.loop=withMusic;
   voice.muted=false;
   if(voice.volume===0){voice.volume=1;get('volume').value=1;}
-  if(wasEntrance!==withBirdsong){
-    if(withBirdsong){voice.removeAttribute('src');voice.load();}
+  if(wasEntrance!==withMusic){
+    if(withMusic){voice.removeAttribute('src');voice.load();}
     else voice.src=voice.dataset.welcome;
   }else if(!voice.paused)return;
   const request=++voicePending;
