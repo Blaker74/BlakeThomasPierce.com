@@ -1,0 +1,1176 @@
+{
+ "version": 1,
+ "updated": "2026-12-13",
+ "about": "BTP Multiverse data. Add a world by appending to worlds[], a song to jukebox.songs[], a character to characters{}. Jukebox codes are generated in order: 12 per bank, A01-A12, B01-B12, C01-...",
+ "entrance": {
+  "title": "Sikeston, Missouri",
+  "sub": "Spring · 1865",
+  "voice": "/multiverse/assets/blake-welcome.m4a",
+  "captions": "/multiverse/assets/blake-welcome.vtt",
+  "poster": "/multiverse/assets/main-street-1865.webp",
+  "places": [
+   {
+    "id": "saloon",
+    "label": "BTP Saloon · Jukebox",
+    "opens": "jukebox",
+    "image": "/multiverse/assets/btp-saloon.webp"
+   },
+   {
+    "id": "library",
+    "label": "The Storyteller’s Library",
+    "opens": "library",
+    "image": "/multiverse/assets/storytellers-library.webp"
+   }
+  ]
+ },
+ "worlds": [
+  {
+   "id": "cry",
+   "title": "Cry",
+   "flagship": true,
+   "preset": "sorrow",
+   "color": "#c2402a",
+   "code": "C07",
+   "apple": "https://music.apple.com/us/album/cry-single/6846617671",
+   "page": "/songs/cry/",
+   "cover": "/assets/release-covers/cry.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "1WOiLlncRok",
+     "title": "CRY — The Man Who Made the Devil Cry (Official Animated Music Video)"
+    }
+   ],
+   "tagline": "Malachi’s world. One worn-out harmonica.",
+   "story": "Eli carried his daddy’s harmonica into hell. One tune made the devil do something he’d never done before. Walk into Malachi’s world, find the harmonica, and listen.",
+   "characters": [
+    "malachi"
+   ],
+   "noteTopic": "sikeston",
+   "noteLabel": "Cry",
+   "todo": [],
+   "backdrop": null
+  },
+  {
+   "id": "midnight-rider",
+   "title": "Midnight Rider",
+   "flagship": true,
+   "preset": "night-highway",
+   "color": "#7aa7ff",
+   "code": "B12",
+   "apple": "https://music.apple.com/us/album/midnight-rider-single/6845019135",
+   "page": "/songs/midnight-rider/",
+   "cover": "/assets/release-covers/midnight-rider.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "loS45wZfJIM",
+     "title": "Midnight Rider — The Demon Trucker (Official Animated Music Video)"
+    }
+   ],
+   "tagline": "A black Peterbilt 379 out after midnight.",
+   "story": "A black Peterbilt out after midnight. A father still looking for the family he lost in 1809. Key up Channel 19. He won’t say a word.",
+   "characters": [
+    "midnight-rider"
+   ],
+   "noteTopic": "midnight-rider",
+   "todo": [],
+   "backdrop": null
+  },
+  {
+   "id": "thunder-roll-over-me",
+   "title": "Thunder Roll Over Me",
+   "flagship": true,
+   "preset": "thunderstorm",
+   "color": "#9fc4ff",
+   "code": "A11",
+   "apple": "https://music.apple.com/us/album/thunder-roll-over-me-single/6840239934?ls=1",
+   "page": "/songs/thunder-roll-over-me/",
+   "cover": "/assets/release-covers/thunder-roll-over-me.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "dDaQnZCiOqM",
+     "title": "Thunder Roll Over Me | Country Gospel Storm Prayer (Short)"
+    }
+   ],
+   "tagline": "A Missouri thunderstorm rolling over the fields.",
+   "story": "Stand on the porch while a Missouri storm rolls across the fields. Call down the lightning and count the seconds until the thunder answers.",
+   "characters": [],
+   "noteTopic": "thunder-roll-over-me",
+   "todo": [],
+   "backdrop": null
+  },
+  {
+   "id": "feelin-alive-on-i-55",
+   "title": "Feelin’ Alive on I-55",
+   "preset": "highway-day",
+   "color": "#ff5a36",
+   "code": "B01",
+   "apple": "https://music.apple.com/us/album/feelin-alive-on-i-55-single/6843719524",
+   "page": "/songs/feelin-alive-on-i-55/",
+   "cover": "/assets/release-covers/feelin-alive-on-i-55.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "Y9RQk-DBWag",
+     "title": "Feelin’ Alive on I-55 — Corvette ZR1X Police Chase (Animated Music Video)"
+    }
+   ],
+   "tagline": "A fictional 120 mph run up I-55 in a Corvette ZR1X.",
+   "story": "A worn-out set of truck keys, a Corvette ZR1X and a long stretch of I-55. Pure fiction, pure feeling. Drive safe out there.",
+   "characters": [
+    "zr1x"
+   ],
+   "noteTopic": "feelin-alive-on-i-55",
+   "todo": [],
+   "backdrop": null
+  },
+  {
+   "id": "rain-aint-runnin-us-off",
+   "title": "Rain Ain’t Runnin’ Us Off",
+   "preset": "bonfire-rain",
+   "color": "#ffb347",
+   "code": "B05",
+   "apple": "https://music.apple.com/us/album/rain-aint-runnin-us-off-single/6845279327?ls=1",
+   "page": "/songs/rain-aint-runnin-us-off/",
+   "cover": "/assets/release-covers/rain-aint-runnin-us-off.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "r4TQ8Gu99lU",
+     "title": "Rain Ain’t Runnin’ Us Off — Official Animated Country Music Video"
+    }
+   ],
+   "tagline": "A Missouri bonfire party in the pouring rain.",
+   "story": "A muddy tailgate party on a Saturday night in Missouri. The rain comes down, the fire goes out, and nobody leaves.",
+   "characters": [],
+   "noteTopic": "rain-aint-runnin-us-off",
+   "todo": [],
+   "backdrop": null
+  },
+  {
+   "id": "mighty-muddy-mississippi",
+   "title": "Mighty Muddy Mississippi",
+   "preset": "river",
+   "color": "#e0a35a",
+   "code": "A02",
+   "apple": "https://music.apple.com/us/album/mighty-muddy-mississippi/6840834030?i=6840834031",
+   "page": "/songs/mighty-muddy-mississippi/",
+   "cover": "/assets/release-covers/mighty-muddy-mississippi.webp",
+   "backdrop": "/multiverse/assets/mississippi-riverboat.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "FMNf22FZiU4",
+     "title": "Mighty Muddy Mississippi — A Tribute to Mark Twain (Animated Music Video)"
+    }
+   ],
+   "tagline": "The river, a riverboat, and Mark Twain.",
+   "story": "Sit on the bank of the big brown river that runs past the Bootheel, and talk with a storyteller inspired by Mark Twain.",
+   "characters": [
+    "mark-twain"
+   ],
+   "noteTopic": "mighty-muddy-mississippi",
+   "todo": []
+  },
+  {
+   "id": "rodeo-all-night-long",
+   "title": "Rodeo All Night Long",
+   "preset": "rodeo",
+   "color": "#ffd27a",
+   "code": "B04",
+   "apple": "https://music.apple.com/us/album/rodeo-all-night-long-single/6845279611?ls=1",
+   "page": "/songs/rodeo-all-night-long/",
+   "cover": "/assets/release-covers/rodeo-all-night-long.webp",
+   "videos": [],
+   "tagline": "An August Missouri rodeo under the lights.",
+   "story": "Bull riding, barrel racing, rodeo clowns and a hot August night in Missouri.",
+   "characters": [],
+   "noteTopic": "rodeo-all-night-long",
+   "todo": [
+    "TODO(Blake): the old Rodeo video was removed from YouTube; add the new id here"
+   ],
+   "backdrop": null
+  },
+  {
+   "id": "henry",
+   "title": "Henry",
+   "preset": "coal-dusk",
+   "color": "#d9b98a",
+   "code": "A03",
+   "apple": "https://music.apple.com/us/album/henry-single/6840496820?ls=1",
+   "page": "/songs/henry/",
+   "cover": "/assets/release-covers/henry.webp",
+   "videos": [],
+   "todo": [
+    "TODO(Blake): no Henry music video is on the site yet."
+   ],
+   "tagline": "Poverty, hardship and survival.",
+   "story": "A visit with the grandfather Blake looked up to, told through the song that bears his name.",
+   "characters": [
+    "henry",
+    "henrys-girl"
+   ],
+   "noteTopic": "sikeston",
+   "noteLabel": "Henry",
+   "backdrop": null
+  },
+  {
+   "id": "skinny-dippin-in-missouri",
+   "title": "Skinny Dippin’ in Missouri",
+   "preset": "moon-creek",
+   "color": "#bfe3ff",
+   "code": null,
+   "apple": null,
+   "page": null,
+   "cover": null,
+   "videos": [],
+   "todo": [
+    "TODO(Blake): Apple Music link",
+    "TODO(Blake): cover art",
+    "TODO(Blake): song page or video"
+   ],
+   "tagline": "A secluded Missouri creek beneath the summer moon.",
+   "story": "Cicadas, a rope swing and a creek under a big summer moon. More of this world arrives when the song’s links are added.",
+   "characters": [],
+   "noteTopic": "skinny-dippin-in-missouri",
+   "backdrop": null
+  },
+  {
+   "id": "run-black-bird",
+   "title": "Run Black Bird",
+   "preset": "dusk-field",
+   "color": "#ffcf5a",
+   "code": "B02",
+   "apple": "https://music.apple.com/us/album/run-black-bird/6840802108?i=6840802109",
+   "page": "/songs/run-black-bird/",
+   "cover": "/assets/release-covers/run-black-bird.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "hCVXXalaYsQ",
+     "title": "Run Black Bird – The Bandit Rides Again (Official Animated Music Video)"
+    }
+   ],
+   "tagline": "A mysterious rural landscape, and a Trans Am under a tarp.",
+   "story": "Back roads, an old barn and the keys Bandit and Frog never meant anybody to find.",
+   "characters": [
+    "jet"
+   ],
+   "noteTopic": "run-black-bird",
+   "todo": [],
+   "backdrop": null
+  },
+  {
+   "id": "sikeston",
+   "title": "Sikeston",
+   "preset": "hometown",
+   "color": "#f4c780",
+   "code": "A01",
+   "apple": "https://music.apple.com/us/album/sikeston-single/6840239883",
+   "page": "/songs/sikeston/",
+   "cover": "/assets/release-covers/sikeston.webp",
+   "backdrop": "/multiverse/assets/main-street-1865.webp",
+   "videos": [
+    {
+     "type": "youtube",
+     "id": "r_pLnk-y_jg",
+     "title": "Sikeston"
+    }
+   ],
+   "tagline": "Blake’s hometown, through history and story.",
+   "story": "Cotton rows, soybean fields and the Bootheel town where Blake grew up. This is where every story starts.",
+   "characters": [],
+   "noteTopic": "sikeston",
+   "todo": []
+  },
+  {
+   "id": "btp-boot-scootin",
+   "title": "BTP Boot Scootin’",
+   "preset": "dance-hall",
+   "color": "#ff7ad1",
+   "code": "B06",
+   "apple": "https://music.apple.com/us/album/btp-boot-scootin-single/6840238356",
+   "page": "/songs/btp-boot-scootin/",
+   "cover": "/assets/release-covers/btp-boot-scootin.webp",
+   "videos": [
+    {
+     "type": "file",
+     "src": "/assets/boot-scootin.mp4",
+     "poster": "/assets/boot-scootin.webp",
+     "title": "BTP Boot Scootin’"
+    }
+   ],
+   "tagline": "An interactive country dance hall.",
+   "story": "Boards on the floor, lights strung across the rafters, and a song made for boot scootin’. Soup in a red tie makes an appearance at the end.",
+   "characters": [],
+   "noteTopic": "btp-boot-scootin",
+   "todo": [],
+   "backdrop": null
+  }
+ ],
+ "characters": {
+  "malachi": {
+   "name": "Malachi",
+   "title": "The Demon of Sorrow",
+   "from": "cry",
+   "portrait": "/assets/release-covers/cry.webp",
+   "mode": "speaks",
+   "dialogue": {
+    "start": {
+     "kind": "narration",
+     "text": "Eli carried his daddy’s harmonica into hell. One tune made the devil do something he’d never done before.",
+     "choices": [
+      {
+       "label": "What did you take with you?",
+       "next": "q0"
+      },
+      {
+       "label": "Why did the devil cry?",
+       "next": "q1"
+      },
+      {
+       "label": "Play me something.",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q0": {
+     "kind": "line",
+     "text": "Daddy’s harmonica. The finish was worn off where his thumb rested. I held it right there.",
+     "choices": [
+      {
+       "label": "Why did the devil cry?",
+       "next": "q1"
+      },
+      {
+       "label": "Play me something.",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q1": {
+     "kind": "line",
+     "text": "He’d heard plenty of people cry. I don’t reckon he’d ever sat still long enough to listen.",
+     "choices": [
+      {
+       "label": "What did you take with you?",
+       "next": "q0"
+      },
+      {
+       "label": "Play me something.",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q2": {
+     "kind": "line",
+     "text": "You’ll hear two men try to tell you what sorrow sounds like. Mine’s the harp that sounds like it’s got a crack in it.",
+     "choices": [
+      {
+       "label": "What did you take with you?",
+       "next": "q0"
+      },
+      {
+       "label": "Why did the devil cry?",
+       "next": "q1"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ],
+     "effect": "harmonica"
+    }
+   }
+  },
+  "midnight-rider": {
+   "name": "Midnight Rider",
+   "title": "The silent trucker on Channel 19",
+   "from": "midnight-rider",
+   "portrait": "/assets/release-covers/midnight-rider.webp",
+   "mode": "silent",
+   "note": "Midnight Rider never speaks. He answers with the horn, the lights and the road.",
+   "dialogue": {
+    "start": {
+     "kind": "gesture",
+     "text": "A black Peterbilt out after midnight. A father still looking for the family he lost in 1809.",
+     "choices": [
+      {
+       "label": "Call him on Channel 19",
+       "next": "q0"
+      },
+      {
+       "label": "Who are you looking for?",
+       "next": "q1"
+      },
+      {
+       "label": "Can I ride shotgun?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q0": {
+     "kind": "gesture",
+     "text": "[Static.] Two short blasts on the air horn. One long one. The driver doesn’t speak.",
+     "choices": [
+      {
+       "label": "Who are you looking for?",
+       "next": "q1"
+      },
+      {
+       "label": "Can I ride shotgun?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ],
+     "effect": "horn"
+    },
+    "q1": {
+     "kind": "gesture",
+     "text": "He sets a faded family photograph on the dash. The little girl in it has her hand flat on the supper table.",
+     "choices": [
+      {
+       "label": "Call him on Channel 19",
+       "next": "q0"
+      },
+      {
+       "label": "Can I ride shotgun?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ],
+     "effect": "lights"
+    },
+    "q2": {
+     "kind": "gesture",
+     "text": "The passenger door clicks open. He moves the photograph out of your way, but leaves it where he can still see it.",
+     "choices": [
+      {
+       "label": "Call him on Channel 19",
+       "next": "q0"
+      },
+      {
+       "label": "Who are you looking for?",
+       "next": "q1"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ],
+     "effect": "horn"
+    }
+   }
+  },
+  "henry": {
+   "name": "Henry",
+   "title": "Blake’s grandpa, the coal miner",
+   "from": "henry",
+   "portrait": "/assets/release-covers/henry.webp",
+   "mode": "speaks",
+   "note": "An imagined, respectful scene inspired by the song. Henry was Blake’s real-life hero.",
+   "dialogue": {
+    "start": {
+     "kind": "narration",
+     "text": "A visit with the grandfather Blake looked up to, told through the song that bears his name.",
+     "choices": [
+      {
+       "label": "What was a day in the mine like?",
+       "next": "q0"
+      },
+      {
+       "label": "Tell me what mattered to you.",
+       "next": "q1"
+      },
+      {
+       "label": "What did your grandson see in you?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q0": {
+     "kind": "line",
+     "text": "In this imagined scene, Henry rubs his hands together. “You’d wash up for supper and still find coal in the creases the next morning.”",
+     "choices": [
+      {
+       "label": "Tell me what mattered to you.",
+       "next": "q1"
+      },
+      {
+       "label": "What did your grandson see in you?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q1": {
+     "kind": "line",
+     "text": "“Being home in time to sit down with everybody. A man can miss a whole lot sitting in the same house if he never pulls up a chair.”",
+     "choices": [
+      {
+       "label": "What was a day in the mine like?",
+       "next": "q0"
+      },
+      {
+       "label": "What did your grandson see in you?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q2": {
+     "kind": "line",
+     "text": "“I couldn’t tell you that. Better listen to the boy’s song. He’ll say it better than I could.”",
+     "choices": [
+      {
+       "label": "What was a day in the mine like?",
+       "next": "q0"
+      },
+      {
+       "label": "Tell me what mattered to you.",
+       "next": "q1"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    }
+   }
+  },
+  "henrys-girl": {
+   "name": "Henry’s Girl",
+   "title": "From the Henry story",
+   "from": "henry",
+   "portrait": "/assets/release-covers/henry.webp",
+   "mode": "coming-soon",
+   "note": "TODO(Blake): Henry’s Girl’s story, personality and lines. Nothing is written for her yet so nothing is made up.",
+   "dialogue": null
+  },
+  "jet": {
+   "name": "Jet",
+   "title": "Bandit and Frog’s rebellious granddaughter",
+   "from": "run-black-bird",
+   "portrait": "/assets/release-covers/run-black-bird.webp",
+   "mode": "speaks",
+   "dialogue": {
+    "start": {
+     "kind": "narration",
+     "text": "Bandit and Frog put the old Trans Am under a tarp. Their granddaughter found the keys. A bonus scene from Blake’s video storyline.",
+     "choices": [
+      {
+       "label": "What was in the barn?",
+       "next": "q0"
+      },
+      {
+       "label": "What did Grandma Frog say?",
+       "next": "q1"
+      },
+      {
+       "label": "What did you bring home?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q0": {
+     "kind": "line",
+     "text": "The Trans Am. Grandpa covered it up, but he couldn’t hide that hood bird. I knew what I’d found before I got the whole tarp off.",
+     "choices": [
+      {
+       "label": "What did Grandma Frog say?",
+       "next": "q1"
+      },
+      {
+       "label": "What did you bring home?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q1": {
+     "kind": "line",
+     "text": "She heard me pull in and came out on the porch. First thing she asked was whether I’d put gas back in it.",
+     "choices": [
+      {
+       "label": "What was in the barn?",
+       "next": "q0"
+      },
+      {
+       "label": "What did you bring home?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q2": {
+     "kind": "line",
+     "text": "The keys. Grandma held her hand out and I put ’em right back where I got ’em.",
+     "choices": [
+      {
+       "label": "What was in the barn?",
+       "next": "q0"
+      },
+      {
+       "label": "What did Grandma Frog say?",
+       "next": "q1"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    }
+   }
+  },
+  "mark-twain": {
+   "name": "Mark Twain",
+   "title": "A historically inspired storyteller",
+   "from": "mighty-muddy-mississippi",
+   "portrait": "/assets/release-covers/mighty-muddy-mississippi.webp",
+   "mode": "speaks",
+   "note": "An imagined conversation inspired by Twain’s work. These aren’t historical quotes.",
+   "dialogue": {
+    "start": {
+     "kind": "narration",
+     "text": "Blake grew up downriver in southeast Missouri. Twain’s writing showed him that the river he knew, and the people who lived along it, were worth writing about.",
+     "choices": [
+      {
+       "label": "What did the river teach you?",
+       "next": "q0"
+      },
+      {
+       "label": "Can a kid from the Bootheel be a writer?",
+       "next": "q1"
+      },
+      {
+       "label": "Where should I start my story?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q0": {
+     "kind": "line",
+     "text": "From the bank it looks like one big stretch of brown water. Learn to read it and you’ll see where the current bends, where the sandbar moved, and where a man ought to pay attention.",
+     "choices": [
+      {
+       "label": "Can a kid from the Bootheel be a writer?",
+       "next": "q1"
+      },
+      {
+       "label": "Where should I start my story?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q1": {
+     "kind": "line",
+     "text": "Sure. Start with how people talk when nobody’s trying to sound important. Then write down the part that made you put your coffee down.",
+     "choices": [
+      {
+       "label": "What did the river teach you?",
+       "next": "q0"
+      },
+      {
+       "label": "Where should I start my story?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q2": {
+     "kind": "line",
+     "text": "Find a spot on the levee. Write what you can see from there. If you’re tempted to make the river prettier, wait till it does something you didn’t expect.",
+     "choices": [
+      {
+       "label": "What did the river teach you?",
+       "next": "q0"
+      },
+      {
+       "label": "Can a kid from the Bootheel be a writer?",
+       "next": "q1"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    }
+   }
+  },
+  "zr1x": {
+   "name": "The ZR1X Vette",
+   "title": "The Corvette from I-55",
+   "from": "feelin-alive-on-i-55",
+   "portrait": "/assets/release-covers/feelin-alive-on-i-55.webp",
+   "mode": "speaks",
+   "dialogue": {
+    "start": {
+     "kind": "narration",
+     "text": "In this garage scene, the Corvette from “Feelin’ Alive on I-55” has a voice of its own.",
+     "choices": [
+      {
+       "label": "What do you sound like?",
+       "next": "q0"
+      },
+      {
+       "label": "Why’d he pick you?",
+       "next": "q1"
+      },
+      {
+       "label": "What do you remember?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q0": {
+     "kind": "line",
+     "text": "The starter turns. One low growl bounces off the garage wall. You feel it through the bottoms of your boots.",
+     "choices": [
+      {
+       "label": "Why’d he pick you?",
+       "next": "q1"
+      },
+      {
+       "label": "What do you remember?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q1": {
+     "kind": "line",
+     "text": "Ask him. All I saw was a man look down at his worn-out truck keys, then look up at me.",
+     "choices": [
+      {
+       "label": "What do you sound like?",
+       "next": "q0"
+      },
+      {
+       "label": "What do you remember?",
+       "next": "q2"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    },
+    "q2": {
+     "kind": "line",
+     "text": "The highway lights reflected on the hood. Funny what you remember after the engine goes quiet.",
+     "choices": [
+      {
+       "label": "What do you sound like?",
+       "next": "q0"
+      },
+      {
+       "label": "Why’d he pick you?",
+       "next": "q1"
+      },
+      {
+       "label": "Step back",
+       "next": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "jukebox": {
+  "bankSize": 12,
+  "songs": [
+   {
+    "title": "Sikeston",
+    "id": "sikeston",
+    "apple": "https://music.apple.com/us/album/sikeston-single/6840239883",
+    "cover": "/assets/release-covers/sikeston.webp",
+    "audio": null,
+    "world": "sikeston"
+   },
+   {
+    "title": "Mighty Muddy Mississippi",
+    "id": "mighty-muddy-mississippi",
+    "apple": "https://music.apple.com/us/album/mighty-muddy-mississippi/6840834030?i=6840834031",
+    "cover": "/assets/release-covers/mighty-muddy-mississippi.webp",
+    "audio": null,
+    "world": "mighty-muddy-mississippi"
+   },
+   {
+    "title": "Henry",
+    "id": "henry",
+    "apple": "https://music.apple.com/us/album/henry-single/6840496820?ls=1",
+    "cover": "/assets/release-covers/henry.webp",
+    "audio": null,
+    "world": "henry"
+   },
+   {
+    "title": "Missouri Moon",
+    "id": "missouri-moon",
+    "apple": "https://music.apple.com/us/album/missouri-moon-single/6843719437",
+    "cover": "/assets/release-covers/missouri-moon.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "A Million More",
+    "id": "a-million-more",
+    "apple": "https://music.apple.com/us/album/a-million-more-single/6840238204",
+    "cover": "/assets/release-covers/a-million-more.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "You’re My Oxygen",
+    "id": "youre-my-oxygen",
+    "apple": "https://music.apple.com/us/album/youre-my-oxygen-single/6841767441",
+    "cover": "/assets/release-covers/youre-my-oxygen.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Momma’s Gone",
+    "id": "mommas-gone",
+    "apple": "https://music.apple.com/us/album/mommas-gone-single/6840240117?ls=1",
+    "cover": "/assets/release-covers/mommas-gone.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Drink This Sunday Away",
+    "id": "drink-this-sunday-away",
+    "apple": "https://music.apple.com/us/album/drink-this-sunday-away-single/6840240020?ls=1",
+    "cover": "/assets/release-covers/drink-this-sunday-away.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Poor Man’s Whiskey",
+    "id": "poor-mans-whiskey",
+    "apple": "https://music.apple.com/us/album/poor-mans-whiskey/6841255371?i=6841255372",
+    "cover": "/assets/release-covers/poor-mans-whiskey.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Draw That Bow",
+    "id": "draw-that-bow",
+    "apple": "https://music.apple.com/us/album/draw-that-bow-single/6840375147",
+    "cover": "/assets/release-covers/draw-that-bow.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Thunder Roll Over Me",
+    "id": "thunder-roll-over-me",
+    "apple": "https://music.apple.com/us/album/thunder-roll-over-me-single/6840239934?ls=1",
+    "cover": "/assets/release-covers/thunder-roll-over-me.webp",
+    "audio": null,
+    "world": "thunder-roll-over-me"
+   },
+   {
+    "title": "Winter Storm",
+    "id": "winter-storm",
+    "apple": "https://music.apple.com/us/album/winter-storm-single/6845017132",
+    "cover": "/assets/release-covers/winter-storm.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Feelin’ Alive on I-55",
+    "id": "feelin-alive-on-i-55",
+    "apple": "https://music.apple.com/us/album/feelin-alive-on-i-55-single/6843719524",
+    "cover": "/assets/release-covers/feelin-alive-on-i-55.webp",
+    "audio": null,
+    "world": "feelin-alive-on-i-55"
+   },
+   {
+    "title": "Run Black Bird",
+    "id": "run-black-bird",
+    "apple": "https://music.apple.com/us/album/run-black-bird/6840802108?i=6840802109",
+    "cover": "/assets/release-covers/run-black-bird.webp",
+    "audio": null,
+    "world": "run-black-bird"
+   },
+   {
+    "title": "Copperhead Chevy",
+    "id": "copperhead-chevy",
+    "apple": "https://music.apple.com/us/album/copperhead-chevy/6843148239?i=6843148240",
+    "cover": "/assets/release-covers/copperhead-chevy.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Rodeo All Night Long",
+    "id": "rodeo-all-night-long",
+    "apple": "https://music.apple.com/us/album/rodeo-all-night-long-single/6845279611?ls=1",
+    "cover": "/assets/release-covers/rodeo-all-night-long.webp",
+    "audio": null,
+    "world": "rodeo-all-night-long"
+   },
+   {
+    "title": "Rain Ain’t Runnin’ Us Off",
+    "id": "rain-aint-runnin-us-off",
+    "apple": "https://music.apple.com/us/album/rain-aint-runnin-us-off-single/6845279327?ls=1",
+    "cover": "/assets/release-covers/rain-aint-runnin-us-off.webp",
+    "audio": null,
+    "world": "rain-aint-runnin-us-off"
+   },
+   {
+    "title": "BTP Boot Scootin’",
+    "id": "btp-boot-scootin",
+    "apple": "https://music.apple.com/us/album/btp-boot-scootin-single/6840238356",
+    "cover": "/assets/release-covers/btp-boot-scootin.webp",
+    "audio": null,
+    "world": "btp-boot-scootin"
+   },
+   {
+    "title": "Ol’ Soup",
+    "id": "ol-soup",
+    "apple": "https://music.apple.com/us/album/ol-soup-single/6840243071",
+    "cover": "/assets/release-covers/ol-soup.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Junkin’",
+    "id": "junkin",
+    "apple": "https://music.apple.com/us/album/junkin-single/6840238350",
+    "cover": "/assets/release-covers/junkin.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "7 Brew Me and You",
+    "id": "7-brew-me-and-you",
+    "apple": "https://music.apple.com/us/album/7-brew-me-and-you-single/6840652458",
+    "cover": "/assets/release-covers/7-brew-me-and-you.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Bring Back the Wild Wild West",
+    "id": "bring-back-the-wild-wild-west",
+    "apple": "https://music.apple.com/us/album/bring-back-the-wild-wild-west/6840678804?i=6840678805",
+    "cover": "/assets/release-covers/bring-back-the-wild-wild-west.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Here’s to the Underdog",
+    "id": "heres-to-the-underdog",
+    "apple": "https://music.apple.com/us/album/heres-to-the-underdog-single/6840237796",
+    "cover": "/assets/release-covers/heres-to-the-underdog.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Midnight Rider",
+    "id": "midnight-rider",
+    "apple": "https://music.apple.com/us/album/midnight-rider-single/6845019135",
+    "cover": "/assets/release-covers/midnight-rider.webp",
+    "audio": null,
+    "world": "midnight-rider"
+   },
+   {
+    "title": "Pawn in a Game of Chess",
+    "id": "pawn-in-a-game-of-chess",
+    "apple": "https://music.apple.com/us/album/pawn-in-a-game-of-chess-single/6842265597",
+    "cover": "/assets/release-covers/pawn-in-a-game-of-chess.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Mine Have Only Begun",
+    "id": "mine-have-only-begun",
+    "apple": "https://music.apple.com/us/album/mine-have-only-begun-single/6843719676",
+    "cover": "/assets/release-covers/mine-have-only-begun.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Flesh and Bone",
+    "id": "flesh-and-bone",
+    "apple": "https://music.apple.com/us/album/flesh-and-bone-single/6843719121",
+    "cover": "/assets/release-covers/flesh-and-bone.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Tick Tick Boom",
+    "id": "tick-tick-boom",
+    "apple": "https://music.apple.com/us/album/tick-tick-boom-single/6845018047",
+    "cover": "/assets/release-covers/tick-tick-boom.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "The Devil’s Tool",
+    "id": "the-devils-tool",
+    "apple": "https://music.apple.com/us/album/the-devils-tool-single/6841768275",
+    "cover": "/assets/release-covers/the-devils-tool.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Eternity",
+    "id": "eternity",
+    "apple": "https://music.apple.com/us/album/eternity-single/6841286370",
+    "cover": "/assets/release-covers/eternity.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Cry",
+    "id": "cry",
+    "apple": "https://music.apple.com/us/album/cry-single/6846617671",
+    "cover": "/assets/release-covers/cry.webp",
+    "audio": null,
+    "world": "cry"
+   },
+   {
+    "title": "Santa Comes To Missouri",
+    "id": "santa-comes-to-missouri",
+    "apple": "https://music.apple.com/us/album/santa-comes-to-missouri-single/6840840033",
+    "cover": "/assets/release-covers/santa-comes-to-missouri.webp",
+    "audio": null,
+    "world": null
+   },
+   {
+    "title": "Nobody to Somebody",
+    "id": "nobody-to-somebody",
+    "apple": null,
+    "cover": null,
+    "audio": null,
+    "world": null,
+    "link": "https://www.instagram.com/reel/Dg5NQt5sOEI/",
+    "todo": "TODO(Blake): Apple Music link and cover art. PR #8 adds /assets/nobody-to-somebody.webp and .mp4; switch cover/video to those once it is merged."
+   }
+  ]
+ },
+ "library": [
+  {
+   "title": "Three-Quarters Green",
+   "kind": "Novel",
+   "href": "/three-quarters-green.html",
+   "cover": "/assets/blake-three-quarters-green.webp"
+  },
+  {
+   "title": "The Words Between Us",
+   "kind": "Book",
+   "href": "/the-words-between-us.html",
+   "cover": "/assets/the-words-between-us-social.png"
+  },
+  {
+   "title": "All books",
+   "kind": "Books",
+   "href": "/books.html"
+  },
+  {
+   "title": "Stories",
+   "kind": "Stories",
+   "href": "/stories.html"
+  },
+  {
+   "title": "Music videos",
+   "kind": "Videos",
+   "href": "/music-videos.html"
+  },
+  {
+   "title": "Meet the characters",
+   "kind": "Characters",
+   "href": "/btp-multiverse/"
+  },
+  {
+   "title": "Lyrics",
+   "kind": "Lyrics",
+   "href": "/lyrics.html"
+  }
+ ],
+ "streaming": {
+  "apple": "https://music.apple.com/us/artist/blake-pierce/6840237429",
+  "spotify": "https://open.spotify.com/artist/2hzxZHNEPmeGNaisTtOTay",
+  "youtube": "https://www.youtube.com/@BlakePierce-c5n"
+ },
+ "notes": {
+  "endpoint": "https://bncqcdlzmawlmfworalq.supabase.co/rest/v1/rpc/btp_submit_fan_note",
+  "publicKey": "sb_publishable_yz-vrCD_has1enE2Zh5qyQ_IAz7gk80",
+  "allowedTopics": [
+   "sikeston",
+   "midnight-rider",
+   "feelin-alive-on-i-55",
+   "thunder-roll-over-me",
+   "rain-aint-runnin-us-off",
+   "rodeo-all-night-long",
+   "skinny-dippin-in-missouri",
+   "tick-tick-boom",
+   "flesh-and-bone",
+   "btp-boot-scootin",
+   "mighty-muddy-mississippi",
+   "run-black-bird",
+   "three-quarters-green"
+  ],
+  "todo": "Worlds whose topic is not on the database allowlist (cry, henry) send under sikeston with a [Multiverse: World] prefix until Blake adds them."
+ }
+}
