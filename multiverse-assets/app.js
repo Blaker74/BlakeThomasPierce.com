@@ -6,6 +6,7 @@ const dialog = get('world');
 let audioMix;
 let current, scene, sceneEpoch=0, lite=reduced, credit=false, sound=false, audio, ambient, ambientGain, voicePending=0;
 const voice=get('voice');
+let entranceStarted=false;
 function playWelcome(withMusic=false){
   const wasEntrance=!voice.hasAttribute('src');
   voice.loop=withMusic;
@@ -28,6 +29,7 @@ function syncWelcomeButtons(){
 
 }
 voice.addEventListener('play',()=>{
+  entranceStarted=true;
   get('voice-status').textContent='';
   sound=true;
   noise();
@@ -41,7 +43,11 @@ get('welcome').onclick=()=>{
 get('world-welcome').onclick=()=>voice.paused?playWelcome(true):voice.pause();
 get('volume').oninput=event=>{voice.volume=Number(event.target.value);if(audioMix)audioMix.gain.value=voice.volume;};
 get('browse-lite').onclick=()=>{lite=true;};
-get('enter').onclick=()=>{playWelcome(true);openWorld(crossroads);};
+// Browsers that block audible autoplay can start the song on a normal first tap.
+document.addEventListener('click',event=>{
+  if(entranceStarted||!voice.paused||event.target.closest('#voice,#welcome'))return;
+  playWelcome(true);
+},{capture:true,once:true});
 function context(){
   if(!audio){const Engine=window.AudioContext||window.webkitAudioContext;if(!Engine)return;audio=new Engine();audioMix=audio.createGain();audioMix.gain.value=voice.volume;audioMix.connect(audio.destination);}
   audio.resume().catch(()=>{});
@@ -56,7 +62,7 @@ function tone(freq,duration=.25,type='sine',gain=.08,delay=0,endFreq=freq){
 }
 function noise(){
   ambient?.stop(); ambient=null;ambientGain=null;
-  if(!sound||!current||current===crossroads||!context())return;
+  if(!sound||!current||!context())return;
   const b=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),d=b.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   ambient=audio.createBufferSource();ambient.buffer=b;ambient.loop=true;
@@ -105,7 +111,6 @@ function openWorld(world){
     scene?.activate();
     if(activities[world.type]){get('event').textContent='';playActivity(activities[world.type]);return;}
     get('event').textContent=world.result;
-    if(world.dialogue){playCrossover(world.dialogue);return;}
     if(world.type==='storm'){
       const panel=get('scene');panel.classList.remove('flash');requestAnimationFrame(()=>panel.classList.add('flash'));
       tone(53,1.1,'triangle',.16,.25,29);
@@ -117,14 +122,14 @@ function openWorld(world){
     else tone(world.type==='river'?415:140,.38,'triangle');
   };
   get('world-actions').replaceChildren(action);
-  get('world-welcome').hidden=world!==town&&world!==crossroads&&voice.paused;
+  get('world-welcome').hidden=world!==town&&voice.paused;
   const video={i55:'feelin-alive-on-i-55-animated-video',rain:'rain-animated-video',rider:'midnight-rider-animated-video',river:'mighty-muddy-mississippi-animated-video',cry:'cry-animated-video',sikeston:'sikeston-video',bird:'run-black-bird-animated-video'}[world.id];
   if(video){const link=make('a','Find the music video');link.href='#film-'+video;link.onclick=()=>dialog.close();get('world-actions').append(link);}
   const track=songs.get(world.code);
   if(track){const link=make('a','Play on Apple Music');link.href=track.url;link.target='_blank';link.rel='noopener';get('world-actions').append(link);}
-  else if(world!==town&&world!==crossroads){const info=make('a','Browse Blake’s releases');info.href='https://blakethomaspierce.com/releases.html';get('world-actions').append(info);}
+  else if(world!==town){const info=make('a','Browse Blake’s releases');info.href='https://blakethomaspierce.com/releases.html';get('world-actions').append(info);}
   if(world.characters){for(const id of world.characters){const button=make('button','Meet '+characters[id].name);button.onclick=()=>meet(characters[id]);get('world-actions').append(button);}}
-  const exits=world===town?[crossroads,...worlds.slice(0,4)]:[];
+  const exits=world===town?worlds.slice(0,4):[];
   for(const exit of exits){const portal=make('button',exit.title);portal.onclick=()=>openWorld(exit);get('neighbors').append(portal);}
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;noise();renderScene();
@@ -191,31 +196,6 @@ function playActivity(activity){
   panel.hidden=false;display();
   buttons.firstElementChild.focus();
 }
-function playCrossover(dialogue){
-  const panel=get('character');
-  const list=make('ol','');
-  for(const {speaker,line} of dialogue){
-    const item=make('li','');
-    item.append(make('strong',speaker+' '),document.createTextNode(line));
-    list.append(item);
-  }
-  const heading=make('h3','The Crossroads conversation');
-  panel.replaceChildren(heading,list);
-  if('speechSynthesis' in window){
-    const listen=make('button','Read the conversation aloud');
-    listen.onclick=()=>{
-      speechSynthesis.cancel();
-      for(const {speaker,line,voice:spoken} of dialogue){
-        if(!spoken)continue;
-        const lineAudio=new SpeechSynthesisUtterance(line);
-        lineAudio.rate=speaker==='Malachi'?.77:.91;
-        lineAudio.pitch=speaker==='Malachi'?.76:1.02;
-        speechSynthesis.speak(lineAudio);
-      }
-    };
-    panel.append(listen);
-  }
-}
 const conversations=new Map();
 function meet(character){
   const panel=get('character'),title=make('h3',character.name),log=make('p','');
@@ -244,7 +224,7 @@ function meet(character){
   display();input.focus({preventScroll:true});
 }
 const worldPicker=get('world-picker');
-const destinations=new Map([town,crossroads,...worlds].map(world=>[world.id,world]));
+const destinations=new Map([town,...worlds].map(world=>[world.id,world]));
 for(const world of destinations.values()){
   const option=make('option',world.title);option.value=world.id;worldPicker.append(option);
 }
@@ -266,7 +246,7 @@ dialog.addEventListener('close',()=>{
 });
 get('mode').onclick=()=>{lite=!lite;renderScene();};
 for(const button of document.querySelectorAll('[data-move]'))button.onclick=()=>scene?.move(button.dataset.move);
-for(const world of [crossroads,...worlds]){
+for(const world of worlds){
   const card=make('button','');card.className='card';
   if(art(world))card.style.setProperty('--art',`url("${art(world)}")`);
   card.append(make('small',world.region),make('strong',world.title));

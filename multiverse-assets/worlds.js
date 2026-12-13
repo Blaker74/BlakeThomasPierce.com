@@ -26,19 +26,6 @@ const characters = {
   ]}
 };
 const town={id:'entrance',title:'Sikeston, 1865',region:'The entrance',type:'town',art:'/multiverse-assets/entrance.webp',story:'Lantern light spills across wet planks. Follow the dirt road between the storefronts and find the doorways into Blake’s stories.',action:'Light a lantern',result:'Warm light settles on the boardwalk. A horse shifts in the dark.'};
-const crossroads={
- id:'crossroads',title:'The Sikeston Crossroads',region:'A BTP Multiverse crossover',type:'meetup',art:'/multiverse-assets/crossroads-demons.webp',
- story:'Birds call from the trees. A black Corvette ZR1X sits beside a midnight-black Peterbilt 379. Midnight Rider’s blue eyes glow from a bare skull. Mark Twain talks with Malachi, who wears a charcoal suit over a burgundy waistcoat.',
- action:'Hear the conversation',result:'Midnight Rider tips his hat toward the Corvette, then turns to listen.',
- characters:['Twain','Eli'],
- dialogue:[
-  {speaker:'Mark Twain',line:'I spent my youth learning to read the river. I reckon that Corvette would teach me to read the road a good deal faster.', voice:true},
-  {speaker:'Midnight Rider',line:'He tips his black hat toward the ZR1X. His blue eyes follow a bird across the road.'},
-  {speaker:'Malachi',line:'Let it sit awhile, Sam. Hear those birds? They’ve got the whole morning to finish their song.',voice:true},
-  {speaker:'Mark Twain',line:'A fair point. I’ve known men with less to say who took considerably longer to say it.',voice:true},
-  {speaker:'Midnight Rider',line:'The Rider lowers his hand. For a moment, nobody moves.'}
- ]
-};
 const worlds=[
  {id:'i55',code:'B01',title:'Feelin’ Alive on I-55',region:'Interstate 55',type:'highway',story:'A fictional night pursuit. A black Corvette ZR1X cuts through the Missouri dark as blue lights fill the mirrors and a helicopter crosses the road.',action:'Start the pursuit',result:'The speedometer climbs to 120 mph. A searchlight sweeps across the asphalt.'},
  {id:'rain',code:'B05',title:'Rain Ain’t Runnin’ Us Off',region:'The bonfire',type:'bonfire',story:'The rain hits the bonfire and the party keeps going. Jet is right where the ground has turned to mud.',action:'Dance in the rain',result:'Jet stomps out a count. Out by the fire, another pair of boots picks it up.',characters:['Jet']},
