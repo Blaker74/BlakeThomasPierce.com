@@ -583,12 +583,36 @@
 .nobody-actions .button{font-size:18px;padding:16px 26px}
 .nobody-actions .ghost{background:transparent;color:#9bd3ff;border:1px solid #95d0ff}
 @media(max-width:820px){.nobody-hero{grid-template-columns:1fr}.nobody-embed{margin:0 auto}}
+
+.join-journey{width:min(1180px,92%);margin:18px auto 4px;padding:26px 28px;background:linear-gradient(120deg,#213957,#132235);border:1px solid #95d0ff55;border-radius:16px;text-align:center}
+.join-journey h2{font-size:clamp(28px,3.4vw,42px);margin:6px 0 8px}
+.join-journey p{max-width:640px;margin:0 auto 18px;font-size:17px}
+.join-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.join-form input[type=email]{flex:1 1 280px;max-width:420px;background:#0a1421;color:#f1f5fa;border:1px solid #7188a0;border-radius:9px;font:inherit;padding:13px 14px;min-height:50px}
+.join-form input::placeholder{color:#a9bbce}
+.join-form button{font:inherit;font-weight:800;border:0;border-radius:9px;background:#95d0ff;color:#081b32;min-height:50px;padding:0 30px;cursor:pointer;font-size:17px}
+.join-form button:hover{background:#b8deff}
+.join-form :focus-visible{outline:3px solid #b8e0ff;outline-offset:2px}
+.join-note{font-size:13px;color:#a9bbce;margin-top:12px}
+@media(max-width:580px){.join-journey{padding:22px 18px}.join-form{flex-direction:column}.join-form input[type=email]{max-width:none}.join-form button{width:100%}}
 </style><link rel="stylesheet" href="/assets/fan-notes.css?v=1"><noscript><style>.site-page[hidden]{display:block}</style></noscript>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="/">Blake Pierce<small>Missouri Storyteller</small></a>
-<nav aria-label="Main"><a href="/music-videos.html">Music Videos</a><a href="#apple-music" data-tab="apple-music">Apple Music</a><a href="#books" data-tab="books">My Book</a></nav></header>
+<nav aria-label="Main"><a href="/music-videos.html">Music Videos</a><a href="#apple-music" data-tab="apple-music">Apple Music</a><a href="#books" data-tab="books">My Book</a><a href="#join">Join</a></nav></header>
 <aside class="visit-strip" aria-label="Website visitor counter"><div class="visit-badge">Website visits <strong id="btp-total" aria-live="polite">…</strong></div><div class="journey-thanks">Thank you for joining my journey ❤️</div></aside>
+<section class="join-journey" id="join" aria-labelledby="join-heading">
+<span class="label">Mailing List</span>
+<h2 id="join-heading">Join my journey ❤️</h2>
+<p>New releases, stories, straight from Sikeston to your inbox. No spam, just music.</p>
+<form class="join-form" action="https://buttondown.com/api/emails/embed-subscribe/blakepierce" method="post" target="_blank">
+<label class="skip" for="join-email">Email address</label>
+<input type="email" name="email" id="join-email" placeholder="Your email address" autocomplete="email" required>
+<input type="hidden" name="embed" value="1">
+<button type="submit">Join</button>
+</form>
+<div class="join-note">One email when there's something worth hearing. Unsubscribe anytime.</div>
+</section>
 <main id="main"><section id="home" class="site-page">
 <div class="nobody-hero">
 <div class="nobody-embed"><iframe src="https://www.instagram.com/reel/Dg5NQt5sOEI/embed" title="Nobody to Somebody — Blake Pierce thank-you clip" loading="lazy" allowfullscreen scrolling="no"></iframe></div>
