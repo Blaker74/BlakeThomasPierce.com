@@ -146,3 +146,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .hero>.crossroads-art{grid-area:3/1}
   .hero>.hero-content{grid-area:4/1}
 }
+
+/* The controls are built into the cabinet, following a midcentury jukebox layout. */
+.jukebox-cabinet{
+  --chrome:linear-gradient(100deg,#403b37 0%,#c6b9a8 9%,#fff7df 17%,#9b9184 24%,#514740 49%,#f8e9cf 65%,#989083 83%,#352b25 100%);
+  --wood:repeating-linear-gradient(94deg,#2d130a44 0 2px,transparent 3px 9px,#df965325 10px 12px,transparent 13px 25px),linear-gradient(100deg,#321608,#775035 15%,#4e2916 51%,#74472a 85%,#2c150b);
+  display:block;max-width:47rem;margin-inline:auto;padding:clamp(.65rem,2vw,1.4rem);
+  border:2px solid #9e7c58;border-radius:45% 45% 1rem 1rem / 25% 25% 1rem 1rem;
+  background:var(--wood);box-shadow:inset 0 0 0 3px #352014,inset 0 0 0 6px #ac775052,0 1.7rem 2.6rem #0906039e;
+}
+.jukebox-arch{padding:clamp(.65rem,2vw,1.3rem);border:.36rem solid #a69a85;border-radius:49% 49% .48rem .48rem / 39% 39% .48rem .48rem;
+  background:repeating-linear-gradient(90deg,#fcf0bb00 0 4px,#f9ce8740 5px 6px),linear-gradient(90deg,#f46f2f,#f7ce81 7%,#fc7d3c 14%,#feca83 50%,#fc7d3c 86%,#f7ce81 93%,#f46f2f);
+  box-shadow:inset 0 0 .8rem #63210df0,0 0 0 2px #e7d9bd,0 0 1rem #f2783b76}
+.jukebox-cabinet .juke-display{min-height:17rem;padding:1.15rem .65rem .65rem;border-radius:49% 49% .22rem .22rem / 41% 41% .22rem .22rem;border:3px double #deca9c;
+  background:linear-gradient(145deg,#f4d89916 0 22%,transparent 23% 55%,#e9a95812 56% 62%,transparent 63%),radial-gradient(ellipse at 50% 12%,#4b392b,#221916 56%,#101012);box-shadow:inset 0 0 .75rem #070604}
+.jukebox-emblem{align-self:center;font:700 1.15rem/1 Georgia,serif;letter-spacing:.12em;color:#ffe5a7;text-shadow:0 0 12px #df8425}
+.jukebox-emblem small{font:700 .63rem/1 system-ui,sans-serif}
+.jukebox-record-window{display:grid;place-items:center;width:clamp(6.5rem,14vw,9.5rem);aspect-ratio:1;background:radial-gradient(circle at center,#d9a765 0 7%,#191719 8% 12%,#7f432a 13% 26%,transparent 27%),repeating-radial-gradient(circle at center,#1d1b1b 0 2px,#2e2b2b 3px 4px,#151414 5px 6px);border:4px solid #201812;border-radius:50%;box-shadow:0 0 0 1px #ae936e,0 .25rem .55rem #080605}
+.jukebox-record-window img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.jukebox-cabinet .juke-display h3{font-size:clamp(1.2rem,3vw,1.62rem)}
+.jukebox-cabinet .juke-display a{color:#ffe2a6}
+.jukebox-console{display:grid;grid-template-columns:auto minmax(7rem,1fr) auto;align-items:center;gap:.8rem;padding:.75rem;margin-top:.75rem;border:1px solid #ac9477;border-radius:.35rem;background:linear-gradient(#523928,#251b15);box-shadow:inset 0 1px #caab77}
+.jukebox-console .actions{flex-wrap:nowrap;gap:.3rem}
+.jukebox-console input{width:4.75rem;text-transform:uppercase}
+.jukebox-coin{display:grid;gap:.35rem;justify-items:center;min-height:52px}
+.jukebox-coin span{height:.3rem;width:2.1rem;border-radius:.65rem;background:#271b13;box-shadow:0 1px #fff1b9,inset 0 1px 1px #130e0b}
+.jukebox-console .jukebox-credit{margin:0;color:#ffe3a7;padding:.42rem;text-align:center;background:#211511;box-shadow:inset 0 0 .35rem #0d0704;border:1px solid #776044;border-radius:.2rem}
+.jukebox-cabinet #juke-status{margin:.55rem 0;font-size:.92rem}
+.jukebox-cabinet #tracks{padding:.5rem;border:2px double #b49d7c;background:#251812;box-shadow:inset 0 0 .55rem #0d0804}
+.jukebox-cabinet #tracks button{color:#34241a;background:linear-gradient(#f2dfb6,#cba777);border-color:#bc945c;font-weight:650}
+.jukebox-cabinet .track-code{color:#572919}
+.jukebox-speaker{height:clamp(3rem,13vw,6rem);margin:.8rem auto 0;border:4px double #c7b08d;border-radius:22% 22% .35rem .35rem / 70% 70% .35rem .35rem;
+  background:linear-gradient(90deg,transparent 48%,#a3886c 49% 51%,transparent 52%),repeating-linear-gradient(0deg,#1e1510 0 3px,#84664c 4px 5px,#3e2a1d 6px 9px);box-shadow:inset 0 0 1rem #100a06}
+@media(max-width:550px){
+  .jukebox-console{grid-template-columns:1fr 1fr;gap:.45rem}
+  .jukebox-console form{grid-column:1/-1}
+  .jukebox-console form .actions{justify-content:space-between}
+  .jukebox-console form input{width:100%}
+}
+.jukebox-cabinet .jukebox-coin{background:var(--chrome);border-color:#e3ceb0;color:#20150e;text-shadow:0 1px #fff4d6a1}
