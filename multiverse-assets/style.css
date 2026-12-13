@@ -136,3 +136,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .entrance-song-toggle strong{font:700 clamp(1.35rem,4vw,2rem)/1.15 Georgia,serif}
 #entrance-audio-help{margin:.38rem 0 0;color:#eddfcb;font-size:.92rem}
 .entrance-song #voice{margin-top:.42rem;width:100%}
+
+.hero>.hero-content{grid-area:2/1}
+.hero>.entrance-song{grid-area:3/1;align-self:start;margin-top:0}
+.hero>.crossroads-art{grid-area:2/2/4/3}
+@media(max-width:760px){
+  .hero>.entrance-song{grid-area:1/1;width:100%;max-width:none;margin:0}
+  .hero>.visit-clock{grid-area:2/1}
+  .hero>.crossroads-art{grid-area:3/1}
+  .hero>.hero-content{grid-area:4/1}
+}
