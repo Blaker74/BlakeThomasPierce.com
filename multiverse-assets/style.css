@@ -111,3 +111,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .sikeston-sign span{font:700 clamp(.7rem,1.3vw,1rem)/1.15 Georgia,serif;letter-spacing:.22em;margin-left:.22em}
 
 .legacy-anchor{scroll-margin-top:10rem}
+/* Crossroads welcome sign mounted in the dirt at the roadside. */
+.sikeston-sign{
+  top:auto;left:auto;right:4%;bottom:21%;min-width:clamp(5.65rem,22%,10rem);
+  transform:rotate(-2deg);isolation:isolate;overflow:visible
+}
+.sikeston-sign::before{
+  content:"";position:absolute;z-index:-1;top:98%;left:calc(50% - .25rem);
+  width:clamp(.32rem,1.15vw,.65rem);height:clamp(1.35rem,4.2vw,3.6rem);
+  border-left:1px solid #a7784d;border-right:1px solid #25160f;
+  background:repeating-linear-gradient(90deg,#65402a 0 2px,#815437 2px 3px,#4a2e20 3px 5px);
+  box-shadow:.15rem .09rem .18rem #24180da6
+}
+.sikeston-sign::after{
+  content:"";position:absolute;z-index:-2;top:calc(98% + clamp(1.35rem,4.2vw,3.6rem) - .1rem);
+  left:40%;width:36%;height:.4rem;background:#26170eb0;filter:blur(2px);
+  border-radius:50%;transform:rotate(-8deg)
+}
