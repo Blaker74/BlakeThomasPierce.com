@@ -110,7 +110,7 @@
     catalog.set(id, { title: card.querySelector('h2').textContent, href: link.href,
       image: card.querySelector('img')?.src });
   }
-  const moods = [
+  const moods = new Map([
     ['I need peace', [
       ['6840239934', 'A prayer from the porch when you need the thunder to carry what you can’t put into words.'],
       ['6845017132', 'When your thoughts won’t slow down, sit on a Missouri porch and listen to the snow come in.'],
@@ -158,6 +158,7 @@
       ['6840652458', 'A little drive-thru kindness and a cup of coffee to turn the morning around.']
     ]],
     ['I need a good cry', [
+      ['6846617671', 'Eli pours a lifetime of hurt into his daddy’s harmonica. For when you need to let it out.'],
       ['6840375147', 'When words won’t help, let the cello, fiddle and steel guitar do the talking.'],
       ['6841255371', 'A lonely man tells a story over whiskey that brings even a demon to tears.'],
       ['6840240117', 'For the ache of missing Mom while the world goes on around you.']
@@ -168,65 +169,127 @@
       ['6841255371', 'A stranger sits down for a drink in the rain. What could make a demon cry?'],
       ['6843719121', 'What would happen if the storm inside a man could break free of his body?']
     ]]
+  ]);
+  const explanations = new Map([...moods.values()].flat().reverse());
+  // Phrases can suggest several songs. A specific memory outranks a general feeling.
+  const rules = [
+    [/missing my mom|miss my mom|mother died|lost my mom/, ['6840240117','6840375147'], 5],
+    [/mom|mother|mama|momma|mum|mommy/, ['6840240117','6840375147'], 9],
+    [/dad|daddy|father|pops|call home/, ['6840238204','6840240020'], 8],
+    [/grandpa|grandfather|granddad|poppy|papaw|coal miner/, ['6840496820','6840238204'], 10],
+    [/grief|grieving|passed away|funeral|died|loss|lost (?:my|someone)|miss(?:ing)? (?:him|her|somebody|someone|my family)/, ['I miss somebody', 'I need a good cry'], 3],
+    [/lonely|alone|lonesome|sunday|empty house|isolation|isolated/, ['6840240020','6840375147','6841255371'], 5],
+    [/sad|sorrow|unhappy|gloomy|low|shattered|hurting|emotional|blue|down|depressed|depression|cry|crying|tears|heartbroken|heartache|breakup|broken heart|broke up|dumped|left me|numb|empty|miserable|melancholy|lost/, ['I need a good cry', 'I need peace'], 3],
+    [/anxious|anxiety|uneasy|panic|nervous wreck|worry|worried|restless|scared|afraid|insomnia|cant sleep|racing thoughts|overthinking|mind wont stop|nervous|snow|winter/, ['6845017132','6840239934','6841286370'], 6],
+    [/peace|peaceful|quiet|calm|unwind|relax|relaxing|slow down|wind down|stressed|stress|exhausted|tired|overwhelmed|worn out|burnt out|burned out|rough day|hard day|bad day|long (?:day|week)|chill|comfort|soothing|breathe/, ['I need peace'], 4],
+    [/god|church|pray|prayer|faith|grateful|thankful|forgive|forgiveness|spiritual|blessed/, ['6840239934','6841286370','6845017132'], 7],
+    [/eternity|afterlife|heaven|afraid of dying/, ['6841286370','6840239934'], 8],
+    [/love|romantic|romance|sweetheart|wife|husband|girlfriend|boyfriend|partner|date night|falling for/, ['I’m in love'], 5],
+    [/anniversary|wedding|married|kids|children|growing up|growing old|empty nest|babies|daughter|son/, ['6843719437','6840238204'], 7],
+    [/home|homesick|home sick|hometown|missouri|sikeston|bootheel|nostalgic|nostalgia|memories|good old days|childhood|family/, ['I’m homesick'], 4],
+    [/river|mississippi|twain|writing|writer/, ['6840834030','6840239883'], 9],
+    [/christmas|santa|holidays/, ['6840840033','6840239883'], 9],
+    [/underdog|win|motivation|motivated|motivate|inspiration|hope|hopeful|encouragement|strength|strong|give up|giving up|hopeless|defeated|encouraged|discouraged|lift my spirits|rough week|keep going|fight back|comeback|need a boost|pick me up|overlooked|underrated|undervalued|prove|determined|confident|proud|counted me out/, ['I need a win'], 6],
+    [/doubted|prove them wrong|revenge|payback|gave up on me/, ['6843719676','6840237796'], 8],
+    [/angry|anger|mad|pissed|rage|furious|frustrated|fed up|had enough|bills|broke|money|boss|work|job|grind|trapped|stuck|sick of|working/, ['I’m fed up', 'I need a win'], 4],
+    [/corruption|western|injustice|politics|wild west/, ['6840678804','6842265597'], 8],
+    [/war|world news|end of the world|nuclear/, ['6845018047','6843719121'], 9],
+    [/explode|scream|boiling|storm inside|break free/, ['6843719121','6842265597'], 7],
+    [/drive|driving|ride|cruise|cruising|highway|open road|road trip|hit the road|road|truck|trucking|car|speed|freedom|fast|adrenaline|escape|corvette|i 55/, ['Let’s ride'], 5],
+    [/chevy|moonshine|copperhead|outlaw/, ['6843148239','6840802108'], 8],
+    [/bandit|trans am|black bird/, ['6840802108','6843719524'], 9],
+    [/party|fun|upbeat|happy|celebrate|celebrating|energy|energetic|excited|good mood|tailgate|bonfire|weekend|rock|feel good|pump me up|hyped/, ['Ready to party', 'Make me smile'], 5],
+    [/dance|dancing|boots|line dance|dance floor|two step/, ['6840238356','6845279327','6845279611'], 9],
+    [/rodeo|cowboy|bull riding/, ['6845279611','6840238356'], 9],
+    [/smile|laugh|funny|silly|humor|cheer|cheerful|cheer me up|feel better|lighthearted|brighten|bored|flea market|antiques/, ['Make me smile'], 6],
+    [/dog|bloodhound|holler|backwoods/, ['6840243071','6840238350'], 8],
+    [/coffee|morning|caffeine/, ['6840652458','6840238350'], 8],
+    [/dark|haunted|ghost|ghosts|creepy|spooky|scary|midnight|supernatural|horror|eerie|chills/, ['Something dark'], 6],
+    [/cheating|cheated|betrayed|betrayal|suspicious|lied|unfaithful/, ['6841768275','6840375147'], 9],
+    [/whiskey|whisky|bourbon|drinking/, ['6841255371','6840240020'], 7],
+    [/harmonica|devil|demon|demons|hell|malachi|poverty/, ['6846617671','6841255371'], 9],
+    [/cello|fiddle|steel guitar|good cry|let it out/, ['6840375147','6846617671'], 8]
   ];
-  const explanations = new Map(moods.flatMap(([, picks]) => picks));
-  const all = [...catalog.keys()].map(id => [id, explanations.get(id) || 'Discover another song from the catalog.']);
-  moods.push(['Surprise me', all]);
-  const choices = document.getElementById('mood-choices');
-  const cover = document.getElementById('mood-cover');
-  const next = document.getElementById('mood-next');
-  let matches = [], index = 0;
-  function showPick() {
-    const [id, reason] = matches[index];
-    const song = catalog.get(id);
-    document.getElementById('mood-position').textContent = 'Your pick · ' + (index + 1) + ' of ' + matches.length;
-    document.getElementById('mood-title').textContent = song.title;
-    document.getElementById('mood-pick').dataset.songTitle = song.title;
-    document.getElementById('mood-reason').textContent = reason;
-    document.getElementById('mood-listen').href = song.href;
-    cover.hidden = !song.image;
-    if (song.image) cover.src = song.image;
-    next.hidden = matches.length < 2;
-  }
-  for (const [label, picks] of moods) {
-    const available = picks.filter(([id]) => catalog.has(id));
-    if (!available.length) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.addEventListener('click', () => {
-      for (const item of choices.children) item.setAttribute('aria-pressed', String(item === button));
-      matches = available.slice();
-      if (picks === all) {
-        for (let i = matches.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [matches[i], matches[j]] = [matches[j], matches[i]];
-        }
+  function recommend(raw) {
+    const text = raw.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9,.!?]+/g,' ')
+      .replace(/\bnot (?:feeling )?happy\b/g, 'unhappy')
+      .replace(/\b(?:cant|cannot) (?:stop|quit) crying\b/g, 'sad crying')
+      .replace(/\b(?:dont want to|cant) give up\b/g, 'keep going')
+      .replace(/\b(?:want|need) to (?:be |feel )?less (?:stressed|anxious|angry)\b/g, 'need peace')
+      .replace(/\b(?:dont want to be sad|want to feel less sad)\b/g, 'need to feel better')
+      .trim();
+    const scores = new Map(), excluded = new Set(), desired = new Set();
+    for (const clause of text.replace(/\b(?:and|just) (?=(?:i )?(?:just )?(?:want|need|would like|could use|ready))/g, ", ").split(/[,!?.]|\b(?:but|instead|however)\b/)) {
+      for (const [pattern, targets, weight] of rules) {
+        const match = new RegExp('\\b(?:' + pattern.source + ')\\b').exec(clause);
+        if (!match) continue;
+        if (match[0] === 'down' && /slow down|calm down|wind down/.test(clause)) continue;
+        if (match[0] === 'broke' && /broke up/.test(clause)) continue;
+        const before = clause.slice(0, match.index);
+        const negative = /\b(?:no|not|dont|avoid|nothing|without|skip)(?: \w+){0,4} $/.test(before);
+        const wanted = /\b(?:want|need|would like|looking for|give me|make me|something|play|ready for|ready to|could use)\b/.test(before);
+        targets.forEach((target, rank) => {
+          const ids = moods.has(target) ? moods.get(target).map(([id]) => id) : [target];
+          ids.forEach((id, pos) => {
+            if (negative) { if (!rank || !moods.has(target)) excluded.add(id); return; }
+            if (wanted && (!rank || !moods.has(target))) desired.add(id);
+            const value = weight * (wanted ? 4 : 1) / (1 + rank * 0.65 + pos * 0.35);
+            scores.set(id, (scores.get(id) || 0) + value);
+          });
+        });
       }
-      const links = document.getElementById('mood-links');
-      document.getElementById('mood-more').open = false;
-      links.replaceChildren();
-      for (const [id] of matches) {
-        const song = catalog.get(id);
-        const link = document.createElement('a');
-        link.textContent = song.title + ' ↗';
-        link.href = song.href;
-        link.dataset.songTitle = song.title;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        links.append(link);
-      }
-      index = 0;
-      showPick();
-    });
-    choices.append(button);
+    }
+    return [...scores].filter(([id]) => catalog.has(id) && !excluded.has(id) && (!desired.size || desired.has(id)))
+      .sort((a,b) => b[1] - a[1]).slice(0,3).map(([id]) => id);
   }
-  next.addEventListener('click', () => {
-    index = (index + 1) % matches.length;
-    showPick();
+  const words = document.getElementById('mood-words');
+  const status = document.getElementById('mood-status');
+  const hint = document.getElementById('mood-hint');
+  const picks = document.getElementById('mood-picks');
+  const initial = [status.textContent, hint.textContent];
+  function add(parent, tag, text) {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  document.getElementById('mood-find').addEventListener('click', () => {
+    picks.replaceChildren();
+    const matches = recommend(words.value);
+    hint.hidden = matches.length > 0;
+    if (!matches.length) {
+      status.textContent = 'Tell me a little more';
+      hint.textContent = 'Try a feeling like “homesick,” a memory like “fishing with Grandpa,” or a goal like “I want to dance.”';
+      words.focus();
+      return;
+    }
+    status.textContent = matches.length === 1 ? 'My pick for you' : 'My picks for you';
+    for (const id of matches) {
+      const song = catalog.get(id);
+      const card = add(picks, 'article');
+      card.dataset.songTitle = song.title;
+      if (song.image) {
+        const cover = add(card, 'img');
+        cover.alt = '';
+        cover.src = song.image;
+      }
+      const copy = add(card, 'div');
+      add(copy, 'h4', song.title);
+      add(copy, 'p', explanations.get(id));
+      const link = add(copy, 'a', 'Listen on Apple Music ↗');
+      link.href = song.href;
+      link.setAttribute('aria-label', 'Listen to ' + song.title + ' on Apple Music');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    document.getElementById('mood-results').focus();
   });
-  if (choices.firstElementChild) {
-    choices.firstElementChild.click();
-    picker.hidden = false;
-  }
+  document.getElementById('mood-reset').addEventListener('click', () => {
+    words.value = '';
+    picks.replaceChildren();
+    [status.textContent, hint.textContent] = initial;
+    hint.hidden = false;
+    words.focus();
+  });
+  picker.hidden = false;
 })();
