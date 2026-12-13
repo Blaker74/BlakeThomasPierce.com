@@ -18,11 +18,12 @@ function playWelcome(withMusic=false){
   }else if(!voice.paused)return;
   const request=++voicePending;
   voice.play().catch(()=>{
-    if(request===voicePending)get('voice-status').textContent='Tap Play on the audio player to hear Sikeston.';
+    if(request===voicePending)get('voice-status').textContent='Tap Play “Sikeston” again, or use the audio controls below.';
   });
 }
 function syncWelcomeButtons(){
   const entrance=!voice.hasAttribute('src');
+  get('entrance-song-toggle').querySelector('strong').textContent=entrance&&!voice.paused?'Ⅱ Pause “Sikeston”':'▶ Play “Sikeston”';
   get('welcome').textContent=!voice.paused&&!entrance?'Pause Blake’s welcome':'Hear Blake’s welcome';
   get('world-welcome').textContent=voice.paused?'Play entrance audio':'Pause entrance audio';
   if(ambientGain)ambientGain.gain.value=voice.paused?.075:.013;
@@ -36,6 +37,10 @@ voice.addEventListener('play',()=>{
   syncWelcomeButtons();
 });
 for(const event of ['ended','pause'])voice.addEventListener(event,()=>{sound=false;noise();syncWelcomeButtons();});
+get('entrance-song-toggle').onclick=()=>{
+  if(!voice.paused&&!voice.hasAttribute('src'))voice.pause();
+  else playWelcome(true);
+};
 get('welcome').onclick=()=>{
   if(!voice.paused&&voice.hasAttribute('src'))voice.pause();
   else playWelcome();
@@ -45,7 +50,7 @@ get('volume').oninput=event=>{voice.volume=Number(event.target.value);if(audioMi
 get('browse-lite').onclick=()=>{lite=true;};
 // Browsers that block audible autoplay can start the song on a normal first tap.
 document.addEventListener('click',event=>{
-  if(entranceStarted||!voice.paused||event.target.closest('#voice,#welcome'))return;
+  if(entranceStarted||!voice.paused||event.target.closest('#voice,#welcome,#entrance-song-toggle'))return;
   playWelcome(true);
 },{capture:true,once:true});
 function context(){

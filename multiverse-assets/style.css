@@ -128,3 +128,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   left:40%;width:36%;height:.4rem;background:#26170eb0;filter:blur(2px);
   border-radius:50%;transform:rotate(-8deg)
 }
+
+.entrance-song{margin:1rem 0 1.15rem;max-width:24rem}
+.entrance-song-toggle{width:100%;min-height:76px;display:grid;place-content:center;gap:.18rem;background:#e4b47a;color:#1b1410;border:3px double #593517;box-shadow:0 .25rem .7rem #110b079c;text-align:center}
+.entrance-song-toggle:hover{background:#f3cc95;color:#1b1410}
+.entrance-song-toggle span{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.entrance-song-toggle strong{font:700 clamp(1.35rem,4vw,2rem)/1.15 Georgia,serif}
+#entrance-audio-help{margin:.38rem 0 0;color:#eddfcb;font-size:.92rem}
+.entrance-song #voice{margin-top:.42rem;width:100%}
