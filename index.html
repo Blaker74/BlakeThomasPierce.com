@@ -595,6 +595,26 @@
 .join-form :focus-visible{outline:3px solid #b8e0ff;outline-offset:2px}
 .join-note{font-size:13px;color:#a9bbce;margin-top:12px}
 @media(max-width:580px){.join-journey{padding:22px 18px}.join-form{flex-direction:column}.join-form input[type=email]{max-width:none}.join-form button{width:100%}}
+#mood-picker{display:grid;grid-template-columns:1.18fr 1fr;gap:22px;align-items:center;padding:clamp(15px,2vw,28px);border:1px solid #456281;border-radius:16px;background:linear-gradient(120deg,#1c3654,#111f32);margin-bottom:22px}
+#mood-picker [hidden],#mood-picker[hidden]{display:none}
+#mood-question{margin:5px 0 18px;font-size:clamp(26px,3vw,38px)}
+#mood-choices,.mood-actions{display:flex;flex-wrap:wrap;gap:8px}
+#mood-picker button{font:600 15px/1.25 system-ui;color:#edf5ff;background:#14243a;border:1px solid #6382a1;border-radius:24px;min-height:44px;padding:9px 14px;cursor:pointer}
+#mood-picker button:hover{border-color:white}
+#mood-picker button[aria-pressed=true]{background:#b3dcff;color:#081b32;border-color:#b3dcff}
+#mood-picker :focus-visible{outline:3px solid #ffd68c;outline-offset:3px}
+#mood-pick{min-width:0;background:#0a1626;border-radius:12px;padding:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+#mood-cover{object-fit:cover;border-radius:8px;box-shadow:0 6px 14px #0005}
+#mood-pick [aria-live]{flex:1 1 165px}
+#mood-pick h3{font:700 26px/1.1 Georgia,serif;margin:5px 0}
+#mood-reason{margin:8px 0 0;font-size:16px;line-height:1.45}
+.mood-actions,#mood-more{width:100%}
+#mood-more summary{cursor:pointer;padding:7px 0;color:#b3dcff;font-weight:600}
+#mood-links a{display:block;padding:10px 0;border-top:1px solid #354c67}
+.mood-actions>*{text-align:center;flex:auto}
+#mood-picker #mood-next{border-radius:7px}
+@media(max-width:850px){#mood-picker{grid-template-columns:1fr;gap:16px}}
+@media(max-width:540px){#mood-picker button{padding:8px 10px;flex:1 1 43%}#mood-pick{padding:12px;gap:10px}#mood-cover{width:74px;height:74px}#mood-pick h3{font-size:23px}#mood-pick .label{letter-spacing:.09em}#mood-picker .button{font-size:16px;padding:11px 8px}}
 </style><link rel="stylesheet" href="/assets/fan-notes.css?v=1"><noscript><style>.site-page[hidden]{display:block}</style></noscript>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -633,6 +653,26 @@
 </div>
 </section>
 <section id="apple-music" class="site-page" hidden><span class="label">Blake Pierce · BTP Records</span><h1>Apple Music</h1><div class="catalog-top"><a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429">Open artist page ↗</a><a href="/releases.html">Browse covers &amp; lyrics →</a></div>
+<div id="mood-picker" hidden>
+  <div>
+    <span class="label">Blake’s jukebox</span>
+    <h2 id="mood-question">What mood are you in?</h2>
+    <div id="mood-choices" role="group" aria-labelledby="mood-question"></div>
+  </div>
+  <div id="mood-pick" data-song-title="">
+    <img id="mood-cover" src="/assets/release-covers/thunder-roll-over-me.webp" alt="" width="110" height="110">
+    <div aria-live="polite" aria-atomic="true">
+      <span class="label" id="mood-position"></span>
+      <h3 id="mood-title"></h3>
+      <p id="mood-reason"></p>
+    </div>
+    <div class="mood-actions">
+      <a class="button" id="mood-listen" target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a>
+      <button type="button" id="mood-next">Try another</button>
+    </div>
+    <details id="mood-more"><summary>All songs for this mood</summary><div id="mood-links"></div></details>
+  </div>
+</div>
 <div class="catalog-search" id="apple-catalog-search" role="search" aria-label="Apple Music song catalog" hidden><label for="apple-song-search">Find a song</label><div class="catalog-controls"><input type="search" id="apple-song-search" placeholder="Type a song title" autocomplete="off" aria-controls="apple-song-list"><button id="apple-search-clear" type="button" disabled>Clear</button></div><p id="apple-song-count" role="status"></p></div>
 <div class="grid tracks" id="apple-song-list"><article class="video-card" id="copperhead-chevy-apple"><img src="/assets/release-covers/copperhead-chevy.webp" alt="" loading="lazy"><h2>Copperhead Chevy</h2> <span class="fan-favorite-badge">Fan Favorite</span><p class="song-description">An outlaw country story about a Chevy with a copperhead on the hood.</p><a href="https://music.apple.com/us/album/copperhead-chevy/6843148239?i=6843148240" target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a><p><a href="/songs/copperhead-chevy/">Song story</a></p></article>
 <article class="video-card"><img src="/assets/release-covers/run-black-bird.webp" alt="" loading="lazy"><h2>Run Black Bird</h2><p class="song-description">A high-octane tribute to the legendary black Trans Am, the Bandit, and the freedom of the open road.</p><a href="https://music.apple.com/us/album/run-black-bird/6840802108?i=6840802109" target="_blank" rel="noopener noreferrer">Listen on Apple Music ↗</a><p><a href="/songs/run-black-bird/">Song story</a></p></article>
@@ -697,4 +737,4 @@
  catch{try{await count(false)}catch{el.textContent='Temporarily unavailable'}}
 })();
 </script></footer>
-<script>(function(){const pages=[...document.querySelectorAll('.site-page')];function route(){if(location.hash==='#music')history.replaceState(null,'','#apple-music');const hash=location.hash.slice(1)||'home';const target=document.getElementById(hash);const page=target?.closest('.site-page')||pages[0];pages.forEach(p=>p.hidden=p!==page);document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelectorAll('#videos iframe').forEach(f=>{if(page.id!=='videos'){if(f.hasAttribute('src')){const src=new URL(f.getAttribute('src'),location.href);src.searchParams.delete('autoplay');f.dataset.src=src.href;f.removeAttribute('src')}}else if(f.dataset.src){f.setAttribute('src',f.dataset.src);delete f.dataset.src}});if(target&&target!==page&&hash!=='main')target.scrollIntoView();else window.scrollTo(0,0)}window.addEventListener('hashchange',route);route()})();</script><script src="/assets/music-listening.js?v=20261212-listen" defer></script><script src="/assets/fan-notes.js?v=1" defer></script></body></html>
+<script>(function(){const pages=[...document.querySelectorAll('.site-page')];function route(){if(location.hash==='#music')history.replaceState(null,'','#apple-music');const hash=location.hash.slice(1)||'home';const target=document.getElementById(hash);const page=target?.closest('.site-page')||pages[0];pages.forEach(p=>p.hidden=p!==page);document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.querySelectorAll('#videos iframe').forEach(f=>{if(page.id!=='videos'){if(f.hasAttribute('src')){const src=new URL(f.getAttribute('src'),location.href);src.searchParams.delete('autoplay');f.dataset.src=src.href;f.removeAttribute('src')}}else if(f.dataset.src){f.setAttribute('src',f.dataset.src);delete f.dataset.src}});if(target&&target!==page&&hash!=='main')target.scrollIntoView();else window.scrollTo(0,0)}window.addEventListener('hashchange',route);route()})();</script><script src="/assets/music-listening.js?v=20261213-moods" defer></script><script src="/assets/fan-notes.js?v=1" defer></script></body></html>
