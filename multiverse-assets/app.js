@@ -47,7 +47,6 @@ get('welcome').onclick=()=>{
 };
 get('world-welcome').onclick=()=>voice.paused?playWelcome(true):voice.pause();
 get('volume').oninput=event=>{voice.volume=Number(event.target.value);if(audioMix)audioMix.gain.value=voice.volume;};
-get('browse-lite').onclick=()=>{lite=true;};
 // Browsers that block audible autoplay can start the song on a normal first tap.
 document.addEventListener('click',event=>{
   if(entranceStarted||!voice.paused||event.target.closest('#voice,#welcome,#entrance-song-toggle'))return;
@@ -242,7 +241,6 @@ function visitSection(section){
   heading.focus({preventScroll:true});
   heading.scrollIntoView({block:'start'});
 }
-get('all-worlds').onclick=()=>visitSection('portals');
 get('juke-shortcut').onclick=()=>visitSection('jukebox');
 get('close').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{
@@ -251,12 +249,6 @@ dialog.addEventListener('close',()=>{
 });
 get('mode').onclick=()=>{lite=!lite;renderScene();};
 for(const button of document.querySelectorAll('[data-move]'))button.onclick=()=>scene?.move(button.dataset.move);
-for(const world of worlds){
-  const card=make('button','');card.className='card';
-  if(art(world))card.style.setProperty('--art',`url("${art(world)}")`);
-  card.append(make('small',world.region),make('strong',world.title));
-  card.onclick=()=>openWorld(world);get('grid').append(card);
-}
 function selectSong(code){
   if(!credit){get('juke-status').textContent='Insert a free quarter first.';return;}
   const song=songs.get(code);
