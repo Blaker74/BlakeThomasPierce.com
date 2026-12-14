@@ -222,5 +222,64 @@ const catalog = [
     "cover": "/assets/release-covers/santa-comes-to-missouri.webp",
     "title": "Santa Comes To Missouri",
     "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a4/1b/9e/a41b9ea0-2f2e-cf87-1254-cc65ebd74336/mzaf_17945604315911651035.plus.aac.p.m4a"
+  },
+  {
+    "code": "C09",
+    "url": "https://music.apple.com/us/album/skinny-dippin-in-missouri-single/6845644077?ls=1",
+    "title": "Skinny Dippin’ In Missouri"
+  },
+  {
+    "code": "C10",
+    "url": "https://music.apple.com/us/album/if-youre-reading-this-single/6846061173?ls=1",
+    "title": "If You're Reading This"
+  },
+  {
+    "code": "C11",
+    "url": "https://music.apple.com/us/album/hickory-dickory-dock-single/6846053540?ls=1",
+    "title": "Hickory Dickory Dock"
+  },
+  {
+    "code": "C12",
+    "url": "https://music.apple.com/us/album/nobody-to-somebody-single/6846616568?ls=1",
+    "title": "Nobody to Somebody"
+  },
+  {
+    "code": "C13",
+    "url": "https://music.apple.com/us/album/waiting-for-a-savior-single/6847144965?ls=1",
+    "title": "Waiting for a Savior"
   }
 ];
+
+// Keep direct Apple links usable even when previews are unavailable.
+(() => {
+  const albums = new Map(catalog.filter(s => !s.preview).map(s =>
+    [new URL(s.url).pathname.split('/').pop(), s]));
+  if (!albums.size) return;
+  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
+  fetch('https://itunes.apple.com/lookup?country=us&entity=song&id=' + [...albums.keys()].join(','))
+    .then(response => response.json())
+    .then(({results}) => {
+      for (const track of results) {
+        const song = albums.get(String(track.collectionId));
+        if (!song || track.kind !== 'song' || !track.trackName ||
+            normalize(track.trackName) !== normalize(song.title)) continue;
+        if (track.artworkUrl100?.startsWith('https://'))
+          song.cover = track.artworkUrl100.replace('100x100bb','600x600bb');
+        if (track.previewUrl?.startsWith('https://')) song.preview = track.previewUrl;
+        const listen = document.getElementById('listen');
+        if (!listen || listen.hidden || listen.href !== song.url) continue;
+        const record = document.getElementById('record');
+        if (song.cover) {
+          record.src = song.cover;
+          record.alt = song.title + ' album cover';
+          record.hidden = false;
+        }
+        const audio = document.getElementById('jukebox-audio');
+        if (song.preview && audio.hidden) {
+          audio.src = song.preview;
+          audio.hidden = false;
+          document.getElementById('juke-status').textContent = 'Tap Play to hear the preview.';
+        }
+      }
+    }).catch(() => { /* Direct links remain available. */ });
+})();
