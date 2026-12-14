@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://bncqcdlzmawlmfworalq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Private Fan Inbox | Blake Thomas Pierce</title>
 <link rel="stylesheet" href="/assets/fan-inbox.css?v=1">
-<script src="/assets/fan-inbox.js?v=1" defer></script>
+<script src="/assets/fan-inbox.js?v=2" defer></script>
 </head>
 <body>
 <main>
@@ -28,7 +28,7 @@
 </section>
 <section id="inbox-panel" aria-labelledby="notes-title" hidden>
 <div class="toolbar"><h2 id="notes-title">Messages</h2><div class="actions"><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Sign out</button></div></div>
-<ul id="fan-messages" aria-label="Private notes"></ul>
+<h2>Visitor dashboard</h2><p id="fan-summary"></p><h3>Top 10 BTP Fans · Name review</h3><div id="fan-review"></div><h2>Private guestbook and notes</h2><ul id="fan-messages" aria-label="Private notes"></ul>
 <button id="load-more" type="button" hidden>Load older notes</button>
 </section>
 <p id="inbox-status" role="status"></p>

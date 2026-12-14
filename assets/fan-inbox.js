@@ -21,7 +21,7 @@
     });
   }
   function lock(message = '') {
-    generation++;
+    generation++;el('fan-summary').replaceChildren();el('fan-review').replaceChildren();
     session = null;
     page = 0;
     displayed.clear();
@@ -55,8 +55,32 @@
     card.append(sender, meta, message);
     list.append(card);
   }
+  async function review(fan=null,decision=null){
+    const token=session, active=generation;
+    if(!token)return;
+    try{
+      const response=await privateCall('/rest/v1/rpc/btp_review_fans',{method:'POST',token,body:JSON.stringify({fan,decision})});
+      if(!response.ok)throw Error();
+      const data=await response.json();
+      if(active!==generation)return;
+      const panel=el('fan-review');panel.replaceChildren();
+      panel.textContent=data.length?'':'No fan check-ins yet.';
+      for(const r of data){
+        const item=document.createElement('p');item.textContent=r.alias_name+' · '+r.points+' this month · '+r.status+' ';
+        for(const d of r.status==='pending'?['approved','hidden']:['hidden']){
+          const btn=document.createElement('button');btn.textContent=d==='approved'?'Approve':'Hide';
+          btn.onclick=()=>{if(d==='approved'||confirm('Hide this fan from the board?'))review(r.entry,d)};
+          item.append(btn)
+        }panel.append(item)
+      }
+      const v=await privateCall('/rest/v1/rpc/btp_home_visits',{method:'POST',body:'{"record_visit":false}'});
+      const count=v.ok?await v.json():'—';
+      if(active===generation)el('fan-summary').textContent=count+' site visits · '+data.filter(x=>x.points>0).length+' fans checked in this month · '+data.filter(x=>x.status==='pending').length+' awaiting approval';
+    }catch{if(active===generation)el('fan-summary').textContent='Could not refresh visitor dashboard.'}
+  }
   async function loadNotes(reset = false) {
     if (!session || refresh.disabled) return;
+    if(reset)void review();
     const active = generation, token = session;
     refresh.disabled = true;
     more.disabled = true;
