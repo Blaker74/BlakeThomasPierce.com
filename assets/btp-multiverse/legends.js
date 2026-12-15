@@ -41,7 +41,7 @@ label();updateStorm();
 function advance(){frame=(frame+1)%36;stage.style.backgroundPosition=(frame%6)*20+'% '+Math.floor(frame/6)*20+'%'}
 sheet.onload=function(){ready=true;stage.style.backgroundImage='url('+sheet.src+')';advance();stage.querySelector('img').style.opacity=0};
 sheet.onerror=function(){motion.hidden=true};
-function loadSheet(){sheet.src='/assets/btp-multiverse/legends.webp'}
+function loadSheet(){sheet.src='/assets/btp-multiverse/harp.webp'}
 if(running)loadSheet();
 motion.onclick=function(){running=!running;label();updateStorm();if(running&&!sheet.src)loadSheet()};
 setInterval(function(){if(ready&&running&&!document.hidden)advance()},1000/15);
