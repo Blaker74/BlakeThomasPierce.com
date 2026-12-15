@@ -8,6 +8,7 @@
 <link rel="preload" as="image" href="/assets/btp-multiverse/btp-multiverse-opening.png">
 <link rel="stylesheet" href="/assets/btp-multiverse/multiverse.css">
 </head><body>
+<div class="visit-bar" aria-label="Site visits"><span class="visit-label">Site visits</span> <span id="visit-total" role="status">…</span></div>
 <header class="opening"><img src="/assets/btp-multiverse/btp-multiverse-opening.png" width="1672" height="941" alt="Welcome to the BTP Multiverse. Left to right: Malachi, the Demon of Sorrow; Eumorphia, the Princess of Darkness, with her black wings spread wide; and Midnight Rider, the Demon of the Highway, beside his black semi truck." fetchpriority="high"></header>
 <main>
 <section class="band" aria-labelledby="mv-title">
@@ -80,4 +81,20 @@
  <p>All lyrics and stories are written by Blake Thomas Pierce, with AI-assisted vocals and music.</p>
  <p class="small">© 2026 BTP Records · <a href="/privacy.html">Privacy</a></p>
 </footer>
+<script>
+(function(){
+  var output=document.getElementById('visit-total');
+  var live=location.protocol==='https:'&&['blakethomaspierce.com','www.blakethomaspierce.com'].includes(location.hostname);
+  var storageKey='btp-last-visit',now=Date.now(),recordVisit=false;
+  if(live){try{recordVisit=now-Number(sessionStorage.getItem(storageKey)||0)>=1800000;}catch(e){recordVisit=true;}}
+  function request(record){
+    return fetch('https://bncqcdlzmawlmfworalq.supabase.co/rest/v1/rpc/btp_home_visits',{method:'POST',headers:{apikey:'sb_publishable_yz-vrCD_has1enE2Zh5qyQ_IAz7gk80','Content-Type':'application/json'},body:JSON.stringify({record_visit:record}),signal:AbortSignal.timeout(6500)})
+    .then(function(r){if(!r.ok)throw new Error('Counter request failed');return r.json();})
+    .then(function(total){if(!Number.isSafeInteger(total)||total<0)throw new Error('Invalid counter value');output.textContent=total.toLocaleString('en-US');});
+  }
+  request(recordVisit).then(function(){if(recordVisit){try{sessionStorage.setItem(storageKey,String(now));}catch(e){}}}).catch(function(){
+    if(recordVisit){request(false).catch(function(){output.textContent='Unavailable';});}else{output.textContent='Unavailable';}
+  });
+})();
+</script>
 </body></html>
