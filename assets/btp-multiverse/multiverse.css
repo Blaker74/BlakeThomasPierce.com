@@ -62,23 +62,8 @@ footer .small a{color:#a99f8b}
 #visit-total{font-size:clamp(15px,2.2vw,20px);font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff1c1,#d4a84b 55%,#7a5a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 
-/* ---- entrance: fade up from black, ghost flames (WebGL canvas) ---- */
-.visit-bar{position:relative}
+/* opening artwork: shown plainly, no entrance animation */
 .opening{position:relative;overflow:hidden}
-.opening .flames{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
-/* no-WebGL fallback: a static eerie teal glow along the sides */
-.opening.noflame-gl:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(40,200,220,.42),transparent 12%,transparent 88%,rgba(40,200,220,.42));mix-blend-mode:screen}
-.js .opening:not(.play) img{opacity:0}
-.js .opening:not(.play) .flames{opacity:0}
-@media(prefers-reduced-motion:no-preference){
- .js .opening.play img{animation:btp-reveal 2.2s cubic-bezier(.25,.5,.25,1) both}
-}
-@media(prefers-reduced-motion:reduce){
- .js .opening.play img{animation:btp-fade 1.6s ease-out both}
- .js .opening.play .flames{animation:btp-fade 2.4s ease-out both}
-}
-@keyframes btp-reveal{0%{opacity:0;filter:brightness(.2)}100%{opacity:1;filter:none}}
-@keyframes btp-fade{from{opacity:0}to{opacity:1}}
 
 /* invisible links over the painted name plaques */
 .opening .hot{position:absolute;z-index:3;display:block;border-radius:clamp(6px,1.2vw,16px);background:transparent;line-height:0;font-size:0;color:transparent;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:0;transition:box-shadow .2s,background-color .2s}
