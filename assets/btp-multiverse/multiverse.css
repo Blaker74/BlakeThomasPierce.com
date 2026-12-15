@@ -60,3 +60,32 @@ footer .small a{color:#a99f8b}
 .visit-bar{display:flex;justify-content:center;align-items:baseline;gap:.6em;padding:7px 12px;background:linear-gradient(180deg,#0b0c13,#05060a);border-bottom:1px solid #7a5a1e;font-family:"Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;line-height:1.2}
 .visit-label{font-size:clamp(11px,1.6vw,14px);color:#d4a84b}
 #visit-total{font-size:clamp(15px,2.2vw,20px);font-weight:700;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff1c1,#d4a84b 55%,#7a5a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+
+/* ---- entrance animation + music button ---- */
+.visit-bar{position:relative}
+.visit-bar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#fff1c1,transparent);opacity:0}
+.opening{position:relative;overflow:hidden}
+.opening .sweep,.opening .embers{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.opening .sweep{opacity:0;transform:translateX(-100%);mix-blend-mode:screen;background:linear-gradient(100deg,transparent 38%,rgba(255,214,140,.07) 45%,rgba(255,236,190,.2) 50%,rgba(255,214,140,.07) 55%,transparent 62%)}
+@media(prefers-reduced-motion:no-preference){
+ .js .opening img{opacity:0}
+ .js .opening.go img{animation:btp-reveal 2s cubic-bezier(.2,.6,.2,1) forwards}
+ .js .opening.go .sweep{animation:btp-sweep 2.6s 1.2s ease-in-out forwards}
+ .js .visit-bar:after{animation:btp-rule 2.2s .2s ease-out forwards}
+}
+@keyframes btp-reveal{from{opacity:0;filter:brightness(.4) blur(5px)}60%{opacity:1}to{opacity:1;filter:brightness(1) blur(0)}}
+@keyframes btp-sweep{0%{opacity:0;transform:translateX(-100%)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(100%)}}
+@keyframes btp-rule{0%{opacity:0;transform:scaleX(.1)}40%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+.music-toggle{position:absolute;right:max(8px,env(safe-area-inset-right));top:0;bottom:0;display:flex;align-items:center;gap:.5em;margin:0;padding:0 10px;min-width:44px;background:none;border:0;color:#d4a84b;font:500 clamp(10px,1.5vw,13px)/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.music-toggle[hidden]{display:none}
+.music-toggle:hover{color:#fff1c1}
+.music-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.music-toggle svg{width:16px;height:16px;flex:none;fill:currentColor}
+.music-toggle[data-state=off]{color:#8a7448}
+.music-toggle[data-state=off] .ml{text-decoration:line-through;text-decoration-thickness:1px}
+.music-toggle[data-state=idle] svg{animation:btp-pulse 2.4s ease-in-out infinite}
+@keyframes btp-pulse{50%{opacity:.35}}
+@media(max-width:520px){.music-toggle{letter-spacing:.08em;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.music-toggle svg{animation:none!important}}
+
