@@ -4,13 +4,21 @@
 <meta name="description" content="BTP MULTIVERSE: an original dark fantasy comic book and music universe by Blake Thomas Pierce. Malachi, Eumorphia and Midnight Rider. Three Legends. One Universe. Infinite Possibilities.">
 <link rel="canonical" href="https://blakethomaspierce.com/">
 <meta name="theme-color" content="#05060a">
-<meta property="og:type" content="website"><meta property="og:site_name" content="BTP MULTIVERSE"><meta property="og:title" content="BTP MULTIVERSE | Three Legends. One Universe. Infinite Possibilities."><meta property="og:description" content="An original dark fantasy comic book and music universe created by Blake Thomas Pierce, Missouri Storyteller."><meta property="og:url" content="https://blakethomaspierce.com/"><meta property="og:image" content="https://blakethomaspierce.com/assets/btp-multiverse/btp-multiverse-opening.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/assets/btp-multiverse/btp-multiverse-opening.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="BTP MULTIVERSE"><meta property="og:title" content="BTP MULTIVERSE | Three Legends. One Universe. Infinite Possibilities."><meta property="og:description" content="An original dark fantasy comic book and music universe created by Blake Thomas Pierce, Missouri Storyteller."><meta property="og:url" content="https://blakethomaspierce.com/"><meta property="og:image" content="https://blakethomaspierce.com/assets/btp-multiverse/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/assets/btp-multiverse/poster.jpg">
 <script>document.documentElement.className="js"</script>
 <link rel="stylesheet" href="/assets/btp-multiverse/multiverse.css?v=5">
-</head><body>
+<style>
+#legends{background-size:600% 600%;background-repeat:no-repeat}
+.opening .entry-controls,.opening nav{display:flex;justify-content:center;gap:clamp(5px,1vw,18px);padding:12px 6px 0;align-items:center;flex-wrap:wrap}
+.opening nav{padding-bottom:14px}
+header.opening nav a.hot,.entry-controls button{position:static;display:inline-block;width:auto;height:auto;line-height:1.3;font:600 clamp(12px,2vw,18px)/1.3 Georgia,serif;color:#ffdfab;padding:12px clamp(7px,2vw,25px);border:1px solid #91653b;background:#180f09;border-radius:7px;cursor:pointer}
+.entry-controls #music{background:linear-gradient(#ffe4ad,#d5924b);color:#20130b;font-size:clamp(16px,3vw,22px)}
+header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outline:2px solid white}
+.entry-controls [hidden]{display:none}
+</style></head><body>
 <div class="visit-bar" aria-label="Site visits"><span class="visit-label">Site visits</span> <span id="visit-total" role="status">…</span></div>
-<header class="opening"><img src="/assets/btp-multiverse/btp-multiverse-opening.png" width="1672" height="941" alt="Welcome to the BTP Multiverse. Left to right: Malachi, the Demon of Sorrow; Eumorphia, the Princess of Darkness, with her black wings spread wide; and Midnight Rider, the Demon of the Highway, beside his black semi truck." fetchpriority="high"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a></header>
+<header class="opening"><div id="legends"><img src="/assets/btp-multiverse/poster.jpg" width="672" height="378" alt="Welcome to the BTP Multiverse. Left to right: Malachi, the Demon of Sorrow; Eumorphia, the Princess of Darkness, with her black wings spread wide; and Midnight Rider, the Demon of the Highway, beside his black semi truck." fetchpriority="high"></div><div class="entry-controls"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music">▶ Enter with music</button><button id="motion">Pause motion</button></div><nav aria-label="Play a character’s song"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a></nav></header>
 <main>
 <section class="band" aria-labelledby="mv-title">
  <span class="kicker">An original dark fantasy comic book &amp; music universe</span>
@@ -100,5 +108,5 @@
   });
 })();
 </script>
-<script src="/assets/btp-multiverse/entrance.js?v=4" defer></script>
+<script src="/assets/btp-multiverse/legends.js?v=1" defer></script>
 </body></html>
