@@ -16,9 +16,15 @@ header.opening nav a.hot,.entry-controls button{position:static;display:inline-b
 .entry-controls #music{background:linear-gradient(#ffe4ad,#d5924b);color:#20130b;font-size:clamp(16px,3vw,22px)}
 header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outline:2px solid white}
 .entry-controls [hidden]{display:none}
+#legends{position:relative;isolation:isolate}
+#legends .sky-light{position:absolute;inset:0;pointer-events:none;background:url('/assets/btp-multiverse/strike.webp') center/100% 100% no-repeat;mix-blend-mode:screen;opacity:0}
+#legends .west{clip-path:inset(0 50% 0 0)}
+#legends .east{clip-path:inset(0 0 0 50%)}
+.entry-controls button{cursor:pointer}
+@media(max-width:540px){.entry-controls #music{flex-basis:85%}}
 </style></head><body>
 <div class="visit-bar" aria-label="Site visits"><span class="visit-label">Site visits</span> <span id="visit-total" role="status">…</span></div>
-<header class="opening"><div id="legends"><img src="/assets/btp-multiverse/poster.jpg" width="672" height="378" alt="Welcome to the BTP Multiverse. Left to right: Malachi, the Demon of Sorrow; Eumorphia, the Princess of Darkness, with her black wings spread wide; and Midnight Rider, the Demon of the Highway, beside his black semi truck." fetchpriority="high"></div><div class="entry-controls"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music">▶ Enter with music</button><button id="motion">Pause motion</button></div><nav aria-label="Play a character’s song"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a></nav></header>
+<header class="opening"><div id="legends"><img src="/assets/btp-multiverse/poster.jpg" width="672" height="378" alt="Welcome to the BTP Multiverse. Left to right: Malachi, the Demon of Sorrow; Eumorphia, the Princess of Darkness, with her black wings spread wide; and Midnight Rider, the Demon of the Highway, beside his black semi truck." fetchpriority="high"><span class="sky-light west" aria-hidden="true"></span><span class="sky-light east" aria-hidden="true"></span></div><div class="entry-controls"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music">▶ Enter with music</button><button id="motion">Pause motion</button><button id="lightning" aria-pressed="false">Lightning off</button></div><nav aria-label="Play a character’s song"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a></nav></header>
 <main>
 <section class="band" aria-labelledby="mv-title">
  <span class="kicker">An original dark fantasy comic book &amp; music universe</span>
@@ -108,5 +114,5 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
   });
 })();
 </script>
-<script src="/assets/btp-multiverse/legends.js?v=1" defer></script>
+<script src="/assets/btp-multiverse/legends.js?v=2" defer></script>
 </body></html>

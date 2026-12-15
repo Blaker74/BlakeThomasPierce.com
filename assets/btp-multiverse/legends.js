@@ -13,15 +13,37 @@ theme.onpause=function(){music.textContent='▶ Resume music'};
 theme.onended=function(){music.textContent='▶ Replay music'};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+var storm=document.getElementById('lightning'),pref=matchMedia('(prefers-reduced-motion: reduce)');
+var enabled=!pref.matches, pending, flash, east=false;
+try{enabled=enabled&&localStorage.getItem('btp-lightning')!=='off'}catch(e){}
+function updateStorm(){
+ clearTimeout(pending);
+ if(flash)flash.cancel();
+ storm.textContent=enabled?'Lightning on':'Lightning off';
+ storm.setAttribute('aria-pressed',String(enabled));
+ if(enabled&&running&&!document.hidden)pending=setTimeout(strike,1800);
+}
+function strike(){
+ if(!enabled||!running||document.hidden)return;
+ east=!east;
+ var peak=.78+.22*Math.random();
+ flash=stage.querySelector(east?'.east':'.west').animate([
+ {opacity:0,offset:0},{opacity:peak,offset:.055},{opacity:.48,offset:.21},
+ {opacity:.17,offset:.49},{opacity:0,offset:1}],{duration:650+Math.random()*300});
+ pending=setTimeout(strike,4400+Math.random()*4900)
+}
+storm.onclick=function(){enabled=!enabled;try{localStorage.setItem('btp-lightning',enabled?'on':'off')}catch(e){}updateStorm()};
+document.addEventListener('visibilitychange',updateStorm);
+pref.addEventListener('change',function(){if(pref.matches){enabled=false;running=false;label();updateStorm()}});
 var running=!reduce, frame=8, sheet=new Image(),ready=false;
 function label(){motion.textContent=running?'Pause motion':'Play motion'}
-label();
+label();updateStorm();
 function advance(){frame=(frame+1)%36;stage.style.backgroundPosition=(frame%6)*20+'% '+Math.floor(frame/6)*20+'%'}
 sheet.onload=function(){ready=true;stage.style.backgroundImage='url('+sheet.src+')';advance();stage.querySelector('img').style.opacity=0};
 sheet.onerror=function(){motion.hidden=true};
 function loadSheet(){sheet.src='/assets/btp-multiverse/legends.webp'}
 if(running)loadSheet();
-motion.onclick=function(){running=!running;label();if(running&&!sheet.src)loadSheet()};
+motion.onclick=function(){running=!running;label();updateStorm();if(running&&!sheet.src)loadSheet()};
 setInterval(function(){if(ready&&running&&!document.hidden)advance()},1000/15);
 /* ---------- name plaques: scroll to that song's video and start it ---------- */
 var SONGS={malachi:'malachi',eumorphia:'eumorphia',rider:'midnight-rider'};
