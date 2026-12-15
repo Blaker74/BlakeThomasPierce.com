@@ -56,7 +56,29 @@
 </details></div></article></div>
 <aside class="story-picker" aria-labelledby="pick-a-story-title"><h2 id="pick-a-story-title">Pick a story</h2><ul><li><a href="/songs/sikeston/">A hometown story<small>Sikeston</small></a></li><li><a href="/songs/midnight-rider/">A ghost on the highway<small>Midnight Rider</small></a></li><li><a href="/songs/thunder-roll-over-me/">A prayer in a storm<small>Thunder Roll Over Me</small></a></li></ul></aside>
 <div class="row"><h2>Music Videos</h2><a href="https://www.youtube.com/@BlakePierce-c5n">YouTube channel ↗</a></div>
-<div class="grid"><article class="video-card" id="bootheel-pickin-video" style="scroll-margin-top:90px"><div class="video-frame" style="position:relative"><video id="bootheel-film" playsinline preload="none" poster="/assets/bootheel-pickin/poster.webp" aria-label="Bootheel Pickin’ by Blake Pierce" style="width:100%;height:100%;display:block"></video><button type="button" id="bootheel-start" style="position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:12px 18px;color:white;border:2px solid white;border-radius:28px;background:#081624de;cursor:pointer;font:bold 16px system-ui">▶ Play video</button></div><h2>Bootheel Pickin’</h2><span class="fan-favorite-badge">New · Comic book flipbook · 5:07</span><p class="song-description">Banjo, fiddle and electric guitar carry a Friday night on the creek bank all the way to sunrise in the Missouri Bootheel.</p></article>
+<div class="grid"><article class="video-card" id="eumorphia-rise-up-video" style="scroll-margin-top:90px"><div class="video-frame" style="position:relative"><video id="eumorphia-film" playsinline preload="none" poster="/assets/eumorphia-rise-up/poster.webp" aria-label="Eumorphia Rise Up by Blake Pierce" style="width:100%;height:100%;display:block"></video><button type="button" id="eumorphia-start" style="position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:12px 18px;color:white;border:2px solid white;border-radius:28px;background:#081624de;cursor:pointer;font:bold 16px system-ui">▶ Play video</button></div><h2>Eumorphia Rise Up</h2><span class="fan-favorite-badge">New · Comic book flipbook · 5:58</span><p class="song-description">When Heaven turns away from a mother’s plea, Eumorphia gives up her crown. On Earth, they call her Grace.</p></article>
+<script>
+(()=>{
+ const v=document.querySelector('#eumorphia-film'),b=document.querySelector('#eumorphia-start'),base='/assets/eumorphia-rise-up/';
+ let native=!!v.canPlayType('application/vnd.apple.mpegurl');
+ function retry(){native=false;v.controls=false;b.hidden=false;b.disabled=false;b.textContent='▶ Try again'}
+ v.addEventListener('error',retry);
+ b.onclick=async()=>{
+ b.disabled=true;
+ try{
+ if(native)v.src=base+'play.m3u8';
+ else{
+ let files=['init.mp4',...Array.from({length:30},(_,i)=>'b'+String(i).padStart(2,'0')+'.m4s')],parts=[],done=0;
+ b.textContent='Loading…';
+ for(let i=0;i<files.length;i+=5)await Promise.all(files.slice(i,i+5).map(async(f,k)=>{
+ const r=await fetch(base+f);if(!r.ok)throw Error();parts[i+k]=await r.arrayBuffer();b.textContent='Loading '+Math.round(++done*100/files.length)+'%'}));
+ v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+ }
+ v.controls=true;b.hidden=true;await v.play();
+ }catch(e){if(e.name!=='NotAllowedError'&&e.name!=='AbortError')retry()}
+ };
+})();
+</script><article class="video-card" id="bootheel-pickin-video" style="scroll-margin-top:90px"><div class="video-frame" style="position:relative"><video id="bootheel-film" playsinline preload="none" poster="/assets/bootheel-pickin/poster.webp" aria-label="Bootheel Pickin’ by Blake Pierce" style="width:100%;height:100%;display:block"></video><button type="button" id="bootheel-start" style="position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:12px 18px;color:white;border:2px solid white;border-radius:28px;background:#081624de;cursor:pointer;font:bold 16px system-ui">▶ Play video</button></div><h2>Bootheel Pickin’</h2><span class="fan-favorite-badge">New · Comic book flipbook · 5:07</span><p class="song-description">Banjo, fiddle and electric guitar carry a Friday night on the creek bank all the way to sunrise in the Missouri Bootheel.</p></article>
 <script>
 (()=>{
  const v=document.querySelector('#bootheel-film'),b=document.querySelector('#bootheel-start'),base='/assets/bootheel-pickin/';
