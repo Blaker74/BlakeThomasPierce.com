@@ -36,7 +36,7 @@ storm.onclick=function(){enabled=!enabled;try{localStorage.setItem('btp-lightnin
 document.addEventListener('visibilitychange',updateStorm);
 pref.addEventListener('change',function(){if(pref.matches){enabled=false;running=false;label();updateStorm()}});
 var running=!reduce, frame=8, sheet=new Image(),ready=false;
-function label(){motion.textContent=running?'Pause motion':'Play motion'}
+function label(){motion.textContent=running?'Pause motion':'Play motion';document.documentElement.classList.toggle('motion-paused',!running)}
 label();updateStorm();
 function advance(){frame=(frame+1)%36;stage.style.backgroundPosition=(frame%6)*20+'% '+Math.floor(frame/6)*20+'%'}
 sheet.onload=function(){ready=true;stage.style.backgroundImage='url('+sheet.src+')';advance();stage.querySelector('img').style.opacity=0};
@@ -46,7 +46,7 @@ if(running)loadSheet();
 motion.onclick=function(){running=!running;label();updateStorm();if(running&&!sheet.src)loadSheet()};
 setInterval(function(){if(ready&&running&&!document.hidden)advance()},1000/15);
 /* ---------- name plaques: scroll to that song's video and start it ---------- */
-var SONGS={malachi:'malachi',eumorphia:'eumorphia',rider:'midnight-rider'};
+var SONGS={malachi:'malachi',eumorphia:'eumorphia',rider:'midnight-rider',sireve:'sireve'};
 var YT='https://www.youtube-nocookie.com';
 var state=new WeakMap(),timer=0;
 function frameOf(id){var s=document.getElementById(id);return s&&s.querySelector('iframe.video');}
@@ -80,7 +80,7 @@ function playSong(key){theme.pause();
   },450);
   return true;
 }
-var hots=document.querySelectorAll('.opening .hot');
+var hots=document.querySelectorAll('.opening .hot,.opening .sireve-hero');
 for(var i=0;i<hots.length;i++)hots[i].addEventListener('click',function(ev){
   var k=this.getAttribute('data-song');
   if(playSong(k))ev.preventDefault();
