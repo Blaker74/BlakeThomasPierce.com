@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://blakethomaspierce.com/</loc></url>
-  <url><loc>https://blakethomaspierce.com/legends/</loc></url>
-  <url><loc>https://blakethomaspierce.com/legends/mythology/</loc></url>
+  <url><loc>https://blakethomaspierce.com/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://blakethomaspierce.com/legends/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://blakethomaspierce.com/legends/mythology/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://blakethomaspierce.com/legends/eumorphia/</loc></url>
   <url><loc>https://blakethomaspierce.com/legends/malachi/</loc></url>
   <url><loc>https://blakethomaspierce.com/legends/midnight-rider/</loc></url>
@@ -12,4 +12,5 @@
   <url><loc>https://blakethomaspierce.com/books/midnight-rider/</loc></url>
   <url><loc>https://blakethomaspierce.com/books/the-road-to-mercy/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://blakethomaspierce.com/legends/sireve/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://blakethomaspierce.com/discover/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>
