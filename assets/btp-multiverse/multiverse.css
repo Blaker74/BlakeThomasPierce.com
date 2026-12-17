@@ -75,13 +75,7 @@ footer .small a{color:#a99f8b}
 /* brief confirmation when a plaque is tapped */
 .opening .hot:active{box-shadow:0 0 0 2px rgba(255,226,150,.95),0 0 18px 4px rgba(255,190,70,.75);background:rgba(255,200,90,.12)}
 
-/* Fourth legend: add a standalone portrait without altering the founding trio sprite. */
-.hero-lineup{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:stretch;overflow:hidden;background:#05060a}
-.hero-lineup #legends{min-width:0;align-self:start}
-.sireve-hero{position:relative;min-width:0;display:block;isolation:isolate;overflow:hidden;line-height:1.2;background:#070d0a;border-left:1px solid #783f25;text-decoration:none}
-.sireve-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.sireve-name{position:absolute;bottom:3%;left:0;right:0;z-index:2;text-align:center;font:900 clamp(12px,2.4vw,34px)/1 Cinzel,Georgia,serif;letter-spacing:.08em;color:#b9ffd4;text-shadow:0 2px 6px #000,0 0 12px #12a94e,0 0 2px #000;padding:6px 2px;background:linear-gradient(90deg,transparent,#020904bc,transparent)}
-.sireve-hero:focus-visible{outline:3px solid #89ffb2;outline-offset:-3px}
+/* Fourth legend — integrated into the original animated artwork. */
 header.opening nav a.hot-sireve{color:#92ffbd;border-color:#48895d;background:#101e15}
 .legend.sireve{--accent:#71f3a0;--glow:22%}
 .legend.sireve .legend-in{grid-template-columns:minmax(0,7fr) minmax(0,6fr)}
@@ -89,7 +83,20 @@ header.opening nav a.hot-sireve{color:#92ffbd;border-color:#48895d;background:#1
 .legend.sireve .panel{transform:rotate(.5deg);box-shadow:-14px 14px 0 #000,0 0 0 2px #000,0 0 60px color-mix(in srgb,var(--accent) 45%,transparent)}
 @media(max-width:900px){.legend.sireve .legend-in{grid-template-columns:minmax(0,1fr);gap:34px}.legend.sireve .copy{order:0}.legend.sireve .panel{box-shadow:-8px 8px 0 #000,0 0 40px color-mix(in srgb,var(--accent) 45%,transparent)}}
 
-.sireve-eye-fire{position:absolute;z-index:1;pointer-events:none;inset:0;background:radial-gradient(ellipse 15% 3% at 51% 8.4%,#58ff8a88 0%,#16f54c33 55%,transparent 100%);mix-blend-mode:screen;opacity:.65;animation:sireve-ember 2.8s ease-in-out infinite alternate}
-@keyframes sireve-ember{from{opacity:.24}to{opacity:.8}}
-.motion-paused .sireve-eye-fire{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.sireve-eye-fire{animation:none}}
+
+/* Sireve remains a separate alpha layer over the founding trio's unchanged sprite. */
+.ensemble-stage{position:relative;isolation:isolate;overflow:hidden;background:#05060a}
+.sireve-cast{position:absolute;right:.9%;bottom:7.2%;width:17.42%;height:67.6%;display:block;z-index:2;line-height:0;outline-offset:3px;text-decoration:none;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sireve-cast .sireve-avatar{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.sireve-cast:before{content:"";position:absolute;bottom:-.6%;left:3%;right:3%;height:2%;border-radius:50%;background:#0008;filter:blur(2px);z-index:0;pointer-events:none}
+.sireve-cast .sireve-reflection{position:absolute;z-index:0;left:0;top:100%;width:100%;height:100%;object-fit:contain;transform:scaleY(-1);opacity:.24;filter:blur(1.5px);mask-image:linear-gradient(to top,#0009,transparent 14%);pointer-events:none}
+.sireve-eyes{position:absolute;z-index:3;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 5.2% 1.95% at 45.7% 8.8%,rgba(110,255,94,.88) 0%,rgba(30,242,83,.38) 34%,transparent 76%),radial-gradient(ellipse 5.2% 1.95% at 54% 8.7%,rgba(110,255,94,.88) 0%,rgba(30,242,83,.38) 34%,transparent 76%);animation:sireve-iris 2.6s ease-in-out infinite alternate;opacity:.8}
+@keyframes sireve-iris{from{opacity:.48}to{opacity:.95}}
+.motion-paused .sireve-eyes{animation-play-state:paused}
+.sireve-cast:focus-visible{outline:2px solid #83fa9a;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.sireve-eyes{animation:none}}
+/* Cover appears alongside the origin archive without taking over the film. */
+.sireve-cover-figure{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,42px);margin:0}
+.sireve-cover-figure img{display:block;width:100%;height:auto;border:1px solid #a27c3d;border-radius:5px;box-shadow:0 12px 36px #0007}
+.sireve-cover-figure figcaption{color:#d6d4c7;line-height:1.65}
+@media(max-width:650px){.sireve-cover-figure{grid-template-columns:1fr}.sireve-cover-figure img{max-width:340px;margin:auto}}

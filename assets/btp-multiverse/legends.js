@@ -80,7 +80,7 @@ function playSong(key){theme.pause();
   },450);
   return true;
 }
-var hots=document.querySelectorAll('.opening .hot,.opening .sireve-hero');
+var hots=document.querySelectorAll('.opening .hot,.opening .sireve-cast');
 for(var i=0;i<hots.length;i++)hots[i].addEventListener('click',function(ev){
   var k=this.getAttribute('data-song');
   if(playSong(k))ev.preventDefault();
