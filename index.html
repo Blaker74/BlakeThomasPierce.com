@@ -122,7 +122,8 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
 </section>
 </main>
 <footer>
- <p class="mark metal">BTP MULTIVERSE</p>
+ <p class="mark metal" id="btp-footer-mark" role="button" tabindex="0" aria-label="BTP Multiverse" aria-expanded="false" aria-controls="btp-owner-entry" style="touch-action:manipulation">BTP MULTIVERSE</p>
+ <div id="btp-owner-entry" hidden style="margin:12px auto;text-align:center"><a class="encyclopedia-link" id="btp-owner-link" target="_blank" rel="noopener noreferrer nofollow">Command Center · owner sign-in</a></div>
  <p class="tag">Four Legends. One Universe. Infinite Possibilities.</p>
  <p>Anything and everything is possible in the BTP Multiverse.</p>
  <p class="made">Created by Blake Thomas Pierce — Missouri Storyteller.</p>
@@ -147,5 +148,34 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
 })();
 </script>
 <script src="/assets/btp-multiverse/legends.js?v=8" defer></script>
+<script>
+(function(){
+  var mark=document.getElementById('btp-footer-mark');
+  var entry=document.getElementById('btp-owner-entry');
+  var link=document.getElementById('btp-owner-link');
+  if(!mark||!entry||!link)return;
+  var taps=0, last=0;
+  function activate(){
+    var now=Date.now();
+    if(now-last>4000)taps=0;
+    last=now;
+    if(++taps<5)return;
+    taps=0;
+    if(!entry.hidden){
+      entry.hidden=true;
+      mark.setAttribute('aria-expanded','false');
+      return;
+    }
+    link.href="https://btp-multiverse-command-center.almond-mochi-7980.chatgpt.site";
+    entry.hidden=false;
+    mark.setAttribute('aria-expanded','true');
+    link.focus({preventScroll:true});
+  }
+  mark.addEventListener('click',activate);
+  mark.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();activate();}
+  });
+})();
+</script>
 </body></html>
 
