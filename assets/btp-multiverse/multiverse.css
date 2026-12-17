@@ -123,3 +123,19 @@ header.opening nav a.hot-sireve{color:#92ffbd;border-color:#48895d;background:#1
 .cast-malachi{left:11%}.cast-eumorphia{left:34%}.cast-sireve{left:57%}.cast-rider{left:76%}
 @media(prefers-reduced-motion:reduce){.sanctuary-glow,.sanctuary-eyes,.sanctuary-embers i{animation:none}}
 .sanctuary-eyes{background:radial-gradient(ellipse .82% .86% at 64.57% 28.28%,#70ff5c9c 0%,#22ea3d55 30%,transparent 78%),radial-gradient(ellipse .82% .86% at 65.84% 28.26%,#70ff5c9c 0%,#22ea3d55 30%,transparent 78%),radial-gradient(ellipse 1.3% 1.4% at 83.18% 27.40%,#329dff90 0%,#1d64ff38 48%,transparent 80%),radial-gradient(ellipse 1.3% 1.4% at 84.40% 27.40%,#329dff90 0%,#1d64ff38 48%,transparent 80%)}
+
+
+/* True independent wing sprites. Background and every other character are
+   static and share the same canvas geometry. Only wings transform. */
+.sanctuary-layers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sanctuary-layers[hidden]{display:none}
+.sanctuary-stage .sanctuary-layers img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none}
+.sanctuary-clean{z-index:0}
+.sanctuary-wing{z-index:1;will-change:transform}
+.sanctuary-wing.wing-left{transform-origin:39.71% 29.76%;animation:flap-left 3.15s ease-in-out infinite}
+.sanctuary-wing.wing-right{transform-origin:47.97% 29.55%;animation:flap-right 3.15s ease-in-out infinite}
+.sanctuary-foreground{z-index:2}
+@keyframes flap-left{0%,100%{transform:rotate(0deg)}43%{transform:rotate(-4.2deg)}69%{transform:rotate(-1.25deg)}}
+@keyframes flap-right{0%,100%{transform:rotate(0deg)}43%{transform:rotate(4.2deg)}69%{transform:rotate(1.25deg)}}
+.motion-paused .sanctuary-wing{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sanctuary-wing{animation:none;transform:none}}

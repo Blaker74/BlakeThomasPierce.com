@@ -13,10 +13,10 @@ theme.onpause=function(){music.textContent='▶ Resume music'};
 theme.onended=function(){music.textContent='▶ Replay music'};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Warm, living sanctuary. Subtle localized mesh motion keeps the figures intact. */
+/* The sanctuary and characters are locked; only isolated wing layers flap. */
 var pref=matchMedia('(prefers-reduced-motion: reduce)');
-var running=!reduce,fireOn=!reduce,flames=document.getElementById('flames');
-var poster=document.getElementById('sanctuary-poster'),canvas=document.getElementById('sanctuary-motion'),renderMotion=null;
+var running=!reduce,fireOn=false,flames=document.getElementById('flames');
+var layers=document.getElementById('sanctuary-motion');
 function label(){
   motion.textContent=running?'Pause motion':'Play motion';
   document.documentElement.classList.toggle('motion-paused',!running);
@@ -41,53 +41,16 @@ for(var i=0;i<24;i++){
   ember.style.setProperty('--size',(1+(i%4)*.55)+'px');
   embers.appendChild(ember);
 }
-function setupMotion(){
- if(!poster.complete||!poster.naturalWidth)return;
- var gl;try{gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false});}catch(e){return;}
- if(!gl)return;
- try{
-   canvas.width=poster.naturalWidth;canvas.height=poster.naturalHeight;
-   function compile(type,source){var shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));return shader;}
-   var vs='attribute vec2 position;varying vec2 uv;void main(){uv=vec2((position.x+1.0)*0.5,(1.0-position.y)*0.5);gl_Position=vec4(position,0.0,1.0);}';
-   var fs=`precision mediump float;
-   varying vec2 uv;uniform sampler2D image;uniform float time;
-   float window1(float x,float a,float b,float c,float d){return smoothstep(a,b,x)*(1.0-smoothstep(c,d,x));}
-   float ellipse(vec2 p,vec2 c,vec2 r){return 1.0-smoothstep(0.62,1.0,length((p-c)/r));}
-   void main(){
-     vec2 p=uv;
-     // Gently lift the wing ends, leaving the shoulders, face, and background edges stable.
-     float left=window1(p.x,.025,.10,.29,.42);
-     float right=window1(p.x,.48,.59,.80,.91);
-     float upper=window1(p.y,.025,.085,.30,.395);
-     float protect=1.0-max(ellipse(p,vec2(.219,.30),vec2(.075,.115)),max(ellipse(p,vec2(.65,.30),vec2(.077,.125)),ellipse(p,vec2(.84,.30),vec2(.075,.125))));
-     float lift=(left*pow(max(0.0,.42-p.x)/.42,.85)+right*pow(max(0.0,p.x-.48)/.44,.85))*upper*protect;
-     p.y+=lift*.024*sin(time*1.85);
-     p.x+=(right-left)*lift*.003*sin(time*1.85);
-     // The hands and harmonica move together without shifting Malachi's legs or torso.
-     float harp=ellipse(uv,vec2(.218,.318),vec2(.048,.075));
-     p.x+=harp*.0014*sin(time*3.8);
-     p.y+=harp*.0028*sin(time*3.8+1.0);
-     gl_FragColor=texture2D(image,clamp(p,vec2(0.0),vec2(1.0)));
-   }`;
-   var program=gl.createProgram();
-   gl.attachShader(program,compile(gl.VERTEX_SHADER,vs));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);
-   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
-   gl.useProgram(program);
-   var buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-   var pos=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-   var tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,poster);
-   var clock=gl.getUniformLocation(program,'time');gl.uniform1i(gl.getUniformLocation(program,'image'),0);
-   gl.viewport(0,0,canvas.width,canvas.height);var elapsed=0,last=0;
-   function frame(now){
-     if(running && !document.hidden){if(last)elapsed+=Math.min((now-last)/1000,.05);gl.uniform1f(clock,elapsed);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);canvas.hidden=false;}
-     else{canvas.hidden=true;}
-     last=now;requestAnimationFrame(frame);
-   }
-   requestAnimationFrame(frame);
-   canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();canvas.hidden=true;});
- }catch(e){canvas.hidden=true;}
+// Switch from the original poster to the isolated layers only once every asset
+// is decoded, avoiding flashes, missing wings, or any background deformation.
+var images=Array.from(layers.querySelectorAll('img'));
+function checkLayers(){
+ if(images.every(function(im){return im.complete&&im.naturalWidth>0;})){
+   layers.hidden=false;
+ }
 }
-if(poster.complete)setupMotion();else poster.addEventListener('load',setupMotion,{once:true});
+images.forEach(function(im){im.addEventListener('load',checkLayers,{once:true});});
+checkLayers();
 /* ---------- name plaques: scroll to that song's video and start it ---------- */
 var SONGS={malachi:'malachi',eumorphia:'eumorphia',rider:'midnight-rider',sireve:'sireve'};
 var YT='https://www.youtube-nocookie.com';
