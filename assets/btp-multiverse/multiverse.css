@@ -100,3 +100,26 @@ header.opening nav a.hot-sireve{color:#92ffbd;border-color:#48895d;background:#1
 .sireve-cover-figure img{display:block;width:100%;height:auto;border:1px solid #a27c3d;border-radius:5px;box-shadow:0 12px 36px #0007}
 .sireve-cover-figure figcaption{color:#d6d4c7;line-height:1.65}
 @media(max-width:650px){.sireve-cover-figure{grid-template-columns:1fr}.sireve-cover-figure img{max-width:340px;margin:auto}}
+
+
+
+/* The four legends' shared home: a warm, fire-lit underworld sanctuary. */
+.sanctuary-stage{position:relative;isolation:isolate;overflow:hidden;background:#24120c}
+.sanctuary-stage #sanctuary-poster{position:relative;width:100%;height:auto;display:block}
+.sanctuary-stage canvas{position:absolute;width:100%;height:100%;inset:0;display:block;pointer-events:none}
+.sanctuary-stage canvas[hidden]{display:none}
+.sanctuary-glow,.sanctuary-eyes,.sanctuary-embers{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sanctuary-glow{mix-blend-mode:screen;background:radial-gradient(ellipse 13% 17% at 6% 54%,#ff9d2733,transparent 75%),radial-gradient(ellipse 12% 17% at 94% 54%,#ff9d2733,transparent 75%),radial-gradient(ellipse 21% 12% at 57% 65%,#ff7f1420,transparent 80%);animation:hearth-glow 2.45s ease-in-out infinite alternate}
+.sanctuary-eyes{mix-blend-mode:screen;animation:legend-eyes 2.6s ease-in-out infinite alternate;opacity:.8}
+.sanctuary-embers{overflow:hidden}
+.sanctuary-embers i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#ffcf80;box-shadow:0 0 5px #ff9b32;opacity:0;animation:ember-rise var(--duration) linear var(--delay) infinite}
+@keyframes hearth-glow{0%{opacity:.36}30%{opacity:.72}50%{opacity:.48}100%{opacity:.85}}
+@keyframes legend-eyes{from{opacity:.42}to{opacity:.94}}
+@keyframes ember-rise{0%{transform:translate(0,8px);opacity:0}18%{opacity:.58}75%{opacity:.28}100%{transform:translate(var(--drift),-145px);opacity:0}}
+.motion-paused .sanctuary-glow,.motion-paused .sanctuary-eyes,.motion-paused .sanctuary-embers i{animation-play-state:paused}
+.fire-paused .sanctuary-glow,.fire-paused .sanctuary-embers{display:none}
+.sanctuary-stage .cast-hit{position:absolute;z-index:4;top:21%;bottom:9%;display:block;width:18%;border-radius:12px;outline-offset:3px;cursor:pointer;touch-action:manipulation}
+.cast-hit:focus-visible{outline:2px solid #ffd496}
+.cast-malachi{left:11%}.cast-eumorphia{left:34%}.cast-sireve{left:57%}.cast-rider{left:76%}
+@media(prefers-reduced-motion:reduce){.sanctuary-glow,.sanctuary-eyes,.sanctuary-embers i{animation:none}}
+.sanctuary-eyes{background:radial-gradient(ellipse .82% .86% at 64.57% 28.28%,#70ff5c9c 0%,#22ea3d55 30%,transparent 78%),radial-gradient(ellipse .82% .86% at 65.84% 28.26%,#70ff5c9c 0%,#22ea3d55 30%,transparent 78%),radial-gradient(ellipse 1.3% 1.4% at 83.18% 27.40%,#329dff90 0%,#1d64ff38 48%,transparent 80%),radial-gradient(ellipse 1.3% 1.4% at 84.40% 27.40%,#329dff90 0%,#1d64ff38 48%,transparent 80%)}

@@ -5,11 +5,11 @@
 <link rel="canonical" href="https://blakethomaspierce.com/">
 <meta name="theme-color" content="#05060a">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BTP Multiverse"><meta property="og:title" content="BTP Multiverse | Blake Thomas Pierce, Missouri Storyteller"><meta property="og:description" content="Read free illustrated dark fantasy books and watch animated comic book music videos by Blake Thomas Pierce. Meet Eumorphia, Malachi, Midnight Rider, and Sireve."><meta property="og:url" content="https://blakethomaspierce.com/"><meta property="og:image" content="https://blakethomaspierce.com/assets/btp-multiverse/four-legends-poster.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="/assets/btp-multiverse/poster.jpg">
+<link rel="preload" as="image" href="/assets/btp-multiverse/four-legends-poster.jpg?v=8">
 <script>document.documentElement.className="js"</script>
-<link rel="stylesheet" href="/assets/btp-multiverse/multiverse.css?v=7">
+<link rel="stylesheet" href="/assets/btp-multiverse/multiverse.css?v=8">
 <style>
-#legends{background-size:600% 600%;background-repeat:no-repeat}
+
 .opening .entry-controls,.opening nav{display:flex;justify-content:center;gap:clamp(5px,1vw,18px);padding:12px 6px 0;align-items:center;flex-wrap:wrap}
 .opening nav{padding-bottom:14px}
 header.opening nav a.hot,.entry-controls button{position:static;display:inline-block;width:auto;height:auto;line-height:1.3;font:600 clamp(12px,2vw,18px)/1.3 Georgia,serif;color:#ffdfab;padding:12px clamp(7px,2vw,25px);border:1px solid #91653b;background:#180f09;border-radius:7px;cursor:pointer}
@@ -17,9 +17,7 @@ header.opening nav a.hot,.entry-controls button{position:static;display:inline-b
 header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outline:2px solid white}
 .entry-controls [hidden]{display:none}
 #legends{position:relative;isolation:isolate}
-#legends .sky-light{position:absolute;inset:0;pointer-events:none;background:url('/assets/btp-multiverse/strike.webp') center/100% 100% no-repeat;mix-blend-mode:screen;opacity:0}
-#legends .west{clip-path:inset(0 50% 0 0)}
-#legends .east{clip-path:inset(0 0 0 50%)}
+
 .entry-controls button{cursor:pointer}
 @media(max-width:540px){.entry-controls #music{flex-basis:85%}}
  .encyclopedia-link{display:inline-flex;align-items:center;gap:.5em;padding:12px 20px;border:1px solid #cda969;border-radius:6px;background:#22190d;color:#fff1c1;text-decoration:none;font:600 15px/1.4 Cinzel,Georgia,serif;letter-spacing:.04em;margin-top:22px}.encyclopedia-link:hover{background:#3a2817}.band .encyclopedia-link{margin-top:22px}.legend .encyclopedia-link{margin-top:20px}.legend .encyclopedia-link:focus-visible{outline:3px solid #80cfff;outline-offset:3px}
@@ -27,7 +25,7 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://blakethomaspierce.com/#website","url":"https://blakethomaspierce.com/","name":"BTP Multiverse","publisher":{"@id":"https://blakethomaspierce.com/#blake-thomas-pierce"},"inLanguage":"en"},{"@type":"Person","@id":"https://blakethomaspierce.com/#blake-thomas-pierce","name":"Blake Thomas Pierce","description":"Missouri storyteller and creator of the BTP Multiverse.","url":"https://blakethomaspierce.com/"}]}</script>
 </head><body>
 <div class="visit-bar" aria-label="Site visits"><span class="visit-label">Site visits</span> <span id="visit-total" role="status">…</span></div>
-<header class="opening"><div class="ensemble-stage"><div id="legends"><img src="/assets/btp-multiverse/poster.jpg" width="672" height="378" alt="Welcome to the BTP Multiverse. Left to right: Malachi, the Demon of Sorrow; Eumorphia, the Princess of Darkness, with her black wings spread wide; and Midnight Rider, the Demon of the Highway, beside his black semi truck." fetchpriority="high"><span class="sky-light west" aria-hidden="true"></span><span class="sky-light east" aria-hidden="true"></span></div><a class="sireve-cast" href="#sireve" data-song="sireve" aria-label="Sireve, the Seductress of Hell — play her song"><img class="sireve-avatar" src="/assets/btp-legends/sireve-avatar.webp" alt="Sireve, wearing her white leather outfit with flowing black hair, holds a red forbidden apple and gazes with glowing emerald demon eyes." width="410" height="895" fetchpriority="high" decoding="async" draggable="false"><img class="sireve-reflection" aria-hidden="true" alt="" src="/assets/btp-legends/sireve-avatar.webp" width="410" height="895" draggable="false"><span class="sireve-eyes" aria-hidden="true"></span></a></div><div class="entry-controls"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music">▶ Enter with music</button><button id="motion">Pause motion</button><button id="lightning" aria-pressed="false">Lightning off</button></div><nav aria-label="Play a character’s song"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a><a class="hot hot-sireve" href="#sireve" data-song="sireve" aria-label="Play Sireve’s song" title="Play Sireve">Sireve</a></nav></header>
+<header class="opening"><div class="ensemble-stage"><div id="legends" class="sanctuary-stage"><img id="sanctuary-poster" src="/assets/btp-multiverse/four-legends-poster.jpg?v=8" width="1672" height="941" alt="Malachi, Eumorphia, Sireve holding the forbidden apple, and Midnight Rider stand together in their welcoming underworld sanctuary with golden hearth flames, crimson flowers, and glowing stone arches." fetchpriority="high"><canvas id="sanctuary-motion" aria-hidden="true" hidden></canvas><span class="sanctuary-glow" aria-hidden="true"></span><span class="sanctuary-eyes" aria-hidden="true"></span><div class="sanctuary-embers" aria-hidden="true"></div><a class="cast-hit cast-malachi" href="#malachi" data-song="malachi" aria-label="Malachi — play Cry"></a><a class="cast-hit cast-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Eumorphia — play Rise Up"></a><a class="cast-hit cast-sireve" href="#sireve" data-song="sireve" aria-label="Sireve — play her song"></a><a class="cast-hit cast-rider" href="#midnight-rider" data-song="rider" aria-label="Midnight Rider — play his song"></a></div></div><div class="entry-controls"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music">▶ Enter with music</button><button id="motion">Pause motion</button><button id="flames" aria-pressed="true">Flames on</button></div><nav aria-label="Play a character’s song"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-sireve" href="#sireve" data-song="sireve" aria-label="Play Sireve’s song" title="Play Sireve">Sireve</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a></nav></header>
 <main>
 <section class="band" aria-labelledby="mv-title">
  <span class="kicker">An original dark fantasy comic book &amp; music universe</span>
@@ -147,5 +145,6 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
   });
 })();
 </script>
-<script src="/assets/btp-multiverse/legends.js?v=6" defer></script>
+<script src="/assets/btp-multiverse/legends.js?v=7" defer></script>
 </body></html>
+
