@@ -42,6 +42,27 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
 .hell-visits #visit-total[data-compact]{font-size:clamp(24px,6.9vw,38px);letter-spacing:0}
 @media(max-width:540px){.hell-clock-plaque{grid-template-columns:minmax(0,56fr) minmax(0,44fr)}}
 @media(max-width:330px){.hell-clock-side{gap:6px}.hell-clock-title{letter-spacing:0}.hell-visits #visit-total{font-size:34px}.hell-visits #visit-total[data-compact]{font-size:23px}}
+
+/* Cast encounters: practical light on the fixed art, never a body warp. */
+.sanctuary-stage .cast-hit{appearance:none;position:absolute;z-index:4;top:20%;bottom:9%;display:block;width:18%;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:12px;outline-offset:2px;cursor:pointer;touch-action:manipulation}
+.sanctuary-stage .cast-hit:focus-visible{outline:2px solid #ffe0a5}
+.cast-aura{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .32s ease-out}
+.cast-aura[data-aura="malachi"]{background:radial-gradient(ellipse 1.9% .58% at 21.2% 29%,#ffddae99,transparent 72%),radial-gradient(ellipse 4.5% 7% at 21.4% 31%,#e5a15b38,transparent 73%)}
+.cast-aura[data-aura="eumorphia"]{background:radial-gradient(ellipse 2.5% 4.8% at 44.2% 29%,#79bdff83,transparent 72%),radial-gradient(ellipse 8% 6% at 34.7% 30%,#ffdb7d36,transparent 75%),radial-gradient(ellipse 8% 6% at 52.8% 30%,#ffdb7d36,transparent 75%),radial-gradient(ellipse 4% 4% at 54.2% 43.4%,#f6d9a653,transparent 77%),radial-gradient(ellipse 4% 4% at 34.1% 43.4%,#f6d9a653,transparent 77%)}
+.cast-aura[data-aura="sireve"]{background:radial-gradient(ellipse .85% 1.25% at 71.35% 32.1%,#ffb879ad,transparent 75%),radial-gradient(ellipse 2.6% 4.9% at 71.45% 32.8%,#fc4b5c55,transparent 76%),radial-gradient(ellipse 2% 2% at 65.2% 28.3%,#80ff6860,transparent 80%)}
+.cast-aura[data-aura="rider"]{background:radial-gradient(ellipse .78% .72% at 83.18% 27.40%,#cbf1ffd9,transparent 75%),radial-gradient(ellipse .78% .72% at 84.40% 27.40%,#cbf1ffd9,transparent 75%),radial-gradient(ellipse 4.3% 5% at 83.8% 27.8%,#338dff72,transparent 77%)}
+#legends[data-visiting="malachi"] [data-aura="malachi"],#legends[data-visiting="eumorphia"] [data-aura="eumorphia"],#legends[data-visiting="sireve"] [data-aura="sireve"],#legends[data-visiting="rider"] [data-aura="rider"]{opacity:.75}
+.cast-encounter-panel{margin:0;padding:clamp(12px,2.7vw,24px) 16px;display:grid;justify-items:center;gap:9px;color:#fff1d4;text-align:center;background:radial-gradient(ellipse at 50% 0%,#342117,#150d0b 72%);border-block:1px solid #755033}
+.cast-encounter-panel[hidden]{display:none}
+.cast-encounter-panel .cast-label{color:#e0b784;font:700 clamp(12px,2vw,17px)/1.4 Cinzel,Georgia,serif;letter-spacing:.13em}
+.cast-encounter-panel .cast-line{margin:0;max-width:38rem;color:#fff1de;font:italic clamp(16px,2.7vw,22px)/1.45 Georgia,serif;text-wrap:pretty}
+.cast-encounter-panel .cast-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cast-encounter-panel a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 14px;border:1px solid #9f7448;border-radius:5px;color:#ffe5b3;font:700 13px/1.3 Cinzel,Georgia,serif;text-decoration:none}
+.cast-encounter-panel a:first-child{background:#382213}
+.cast-encounter-panel a:hover,.opening nav a.hot[aria-expanded="true"]{border-color:#f0c48e;background:#45301e}
+.cast-encounter-panel a:focus-visible{outline:2px solid #ffe0a5;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.cast-aura{transition:none}}
+.motion-paused .cast-aura{transition:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://blakethomaspierce.com/#website","url":"https://blakethomaspierce.com/","name":"BTP Multiverse","publisher":{"@id":"https://blakethomaspierce.com/#blake-thomas-pierce"},"inLanguage":"en"},{"@type":"Person","@id":"https://blakethomaspierce.com/#blake-thomas-pierce","name":"Blake Thomas Pierce","alternateName":"Blake Pierce","sameAs":["https://music.apple.com/us/artist/blake-pierce/6840237429"],"description":"Missouri storyteller and creator of the BTP Multiverse.","url":"https://blakethomaspierce.com/"}]}</script>
 </head><body>
@@ -52,7 +73,7 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
   <div class="hell-visits"><span id="visit-total" role="status">…</span><span class="hell-visit-label">Site visits</span></div>
  </div>
 </div>
-<header class="opening"><div class="sound-invite"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music" type="button">TURN ON SOUND — EXPERIENCE THE STORY</button><p>Tap a character to watch their music video.</p></div><div class="ensemble-stage"><div id="legends" class="sanctuary-stage"><img id="sanctuary-poster" src="/assets/btp-multiverse/four-legends-poster.jpg?v=8" width="1672" height="941" alt="Malachi, Eumorphia, Sireve holding the forbidden apple, and Midnight Rider stand together in their welcoming underworld sanctuary with golden hearth flames, crimson flowers, and glowing stone arches." fetchpriority="high"><div id="sanctuary-motion" class="sanctuary-layers" aria-hidden="true" hidden><img class="sanctuary-clean" src="/assets/btp-multiverse/sanctuary-clean.jpg" alt="" width="1672" height="941" draggable="false"><img class="sanctuary-wing wing-left" src="/assets/btp-multiverse/sanctuary-wing-left.webp" alt="" width="1672" height="941" draggable="false"><img class="sanctuary-wing wing-right" src="/assets/btp-multiverse/sanctuary-wing-right.webp" alt="" width="1672" height="941" draggable="false"><img class="sanctuary-foreground" src="/assets/btp-multiverse/sanctuary-foreground.webp" alt="" width="1672" height="941" draggable="false"></div><span class="sanctuary-glow" aria-hidden="true"></span><span class="sanctuary-eyes" aria-hidden="true"></span><div class="sanctuary-embers" aria-hidden="true"></div><a class="cast-hit cast-malachi" href="#malachi" data-song="malachi" aria-label="Malachi — play Cry"></a><a class="cast-hit cast-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Eumorphia — play Rise Up"></a><a class="cast-hit cast-sireve" href="#sireve" data-song="sireve" aria-label="Sireve — play her song"></a><a class="cast-hit cast-rider" href="#midnight-rider" data-song="rider" aria-label="Midnight Rider — play his song"></a></div></div><div class="entry-controls"><button id="motion">Pause motion</button><button id="flames" aria-pressed="false">Flames off</button></div><nav aria-label="Play a character’s song"><a class="hot hot-malachi" href="#malachi" data-song="malachi" aria-label="Play Malachi's song: Cry" title="Play Cry">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-song="eumorphia" aria-label="Play Eumorphia's song: Eumorphia Rise Up" title="Play Eumorphia Rise Up">Eumorphia</a><a class="hot hot-sireve" href="#sireve" data-song="sireve" aria-label="Play Sireve’s song" title="Play Sireve">Sireve</a><a class="hot hot-rider" href="#midnight-rider" data-song="rider" aria-label="Play Midnight Rider's song: Midnight Rider" title="Play Midnight Rider">Midnight Rider</a></nav></header>
+<header class="opening"><div class="sound-invite"><audio id="theme" preload="none" src="/assets/btp-multiverse/intro.mp3"></audio><button id="music" type="button">TURN ON SOUND — EXPERIENCE THE STORY</button><p id="cast-invite">Tap a character to watch their music video.</p></div><div class="ensemble-stage"><div id="legends" class="sanctuary-stage"><img id="sanctuary-poster" src="/assets/btp-multiverse/four-legends-poster.jpg?v=8" width="1672" height="941" alt="Malachi, Eumorphia, Sireve holding the forbidden apple, and Midnight Rider stand together in their welcoming underworld sanctuary with golden hearth flames, crimson flowers, and glowing stone arches." fetchpriority="high"><div id="sanctuary-motion" class="sanctuary-layers" aria-hidden="true" hidden><img class="sanctuary-clean" src="/assets/btp-multiverse/sanctuary-clean.jpg" alt="" width="1672" height="941" draggable="false"><img class="sanctuary-wing wing-left" src="/assets/btp-multiverse/sanctuary-wing-left.webp" alt="" width="1672" height="941" draggable="false"><img class="sanctuary-wing wing-right" src="/assets/btp-multiverse/sanctuary-wing-right.webp" alt="" width="1672" height="941" draggable="false"><img class="sanctuary-foreground" src="/assets/btp-multiverse/sanctuary-foreground.webp" alt="" width="1672" height="941" draggable="false"></div><span class="sanctuary-glow" aria-hidden="true"></span><span class="sanctuary-eyes" aria-hidden="true"></span><div class="sanctuary-embers" aria-hidden="true"></div><span class="cast-aura" data-aura="malachi" aria-hidden="true"></span><span class="cast-aura" data-aura="eumorphia" aria-hidden="true"></span><span class="cast-aura" data-aura="sireve" aria-hidden="true"></span><span class="cast-aura" data-aura="rider" aria-hidden="true"></span><a class="cast-hit cast-malachi" href="#malachi" data-encounter="malachi" aria-controls="cast-encounter" aria-expanded="false" aria-label="Meet Malachi"></a><a class="cast-hit cast-eumorphia" href="#eumorphia" data-encounter="eumorphia" aria-controls="cast-encounter" aria-expanded="false" aria-label="Meet Eumorphia"></a><a class="cast-hit cast-sireve" href="#sireve" data-encounter="sireve" aria-controls="cast-encounter" aria-expanded="false" aria-label="Meet Sireve"></a><a class="cast-hit cast-rider" href="#midnight-rider" data-encounter="rider" aria-controls="cast-encounter" aria-expanded="false" aria-label="Meet Midnight Rider"></a></div></div><div class="entry-controls"><button id="motion">Pause motion</button><button id="flames" aria-pressed="false">Flames off</button></div><nav aria-label="Meet the four legends"><a class="hot hot-malachi" href="#malachi" data-encounter="malachi" aria-controls="cast-encounter" aria-expanded="false">Malachi</a><a class="hot hot-eumorphia" href="#eumorphia" data-encounter="eumorphia" aria-controls="cast-encounter" aria-expanded="false">Eumorphia</a><a class="hot hot-sireve" href="#sireve" data-encounter="sireve" aria-controls="cast-encounter" aria-expanded="false">Sireve</a><a class="hot hot-rider" href="#midnight-rider" data-encounter="rider" aria-controls="cast-encounter" aria-expanded="false">Midnight Rider</a></nav><section id="cast-encounter" class="cast-encounter-panel" aria-label="Character encounter" hidden><div role="status" aria-atomic="true"><div class="cast-label"></div><p class="cast-line"></p></div><div class="cast-actions"><a id="cast-watch" href="#legends">Watch music video</a><a id="cast-story" href="/legends/">Read the story</a></div></section></header>
 <main>
 <section class="band" aria-labelledby="mv-title">
  <span class="kicker">An original dark fantasy comic book &amp; music universe</span>
@@ -219,6 +240,95 @@ header.opening nav a.hot:focus-visible,.entry-controls button:focus-visible{outl
   mark.addEventListener('keydown',function(e){
     if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();activate();}
   });
+})();
+</script>
+
+<script id="btp-cast-encounters">
+(function(){
+'use strict';
+var stage=document.getElementById('legends'), panel=document.getElementById('cast-encounter');
+var prompt=document.getElementById('cast-invite'),watch=document.getElementById('cast-watch'), story=document.getElementById('cast-story');
+var cast={
+ malachi:{name:'Malachi',line:'Malachi stays still. A breath slips through the harmonica, and one low note hangs in the air.',beat:[.16,.95,.26,.77,.35,.75],duration:1580},
+ eumorphia:{name:'Eumorphia',line:'“Come closer. No soul is beyond mercy.”',beat:[.13,.37,.94,.58,.75],duration:1690},
+ sireve:{name:'Sireve',line:'“You came all this way. Aren’t you curious?”',beat:[.16,.62,1,.51,.75],duration:1350},
+ rider:{name:'Midnight Rider',line:'The Rider says nothing. Two blue eyes burn beneath the brim of his hat.',beat:[.15,1,.59,.82,.75],duration:1280,slug:'midnight-rider'}
+};
+var controls=Array.from(document.querySelectorAll('.opening .cast-hit,.opening nav .hot'));
+var active='',preview='',pulse=null,wingTimer=0, responsiveWings=[];
+var reduced=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover: hover)');
+function canMove(){return !reduced.matches&&!document.documentElement.classList.contains('motion-paused');}
+function restoreWings(){
+ clearTimeout(wingTimer);
+ responsiveWings.forEach(function(animation){animation.updatePlaybackRate(1);});
+ responsiveWings=[];
+}
+function replyWithWings(){
+ if(!canMove())return;
+ restoreWings();
+ stage.querySelectorAll('.sanctuary-wing').forEach(function(wing){
+   if(!wing.getAnimations)return;
+   wing.getAnimations().forEach(function(animation){
+     if(animation.animationName&&animation.animationName.indexOf('flap-')===0&&animation.updatePlaybackRate){
+       animation.updatePlaybackRate(1.32);
+       responsiveWings.push(animation);
+     }
+   });
+ });
+ wingTimer=setTimeout(restoreWings,1240);
+}
+function light(key){
+ if(pulse){pulse.cancel();pulse=null;}
+ stage.dataset.visiting=key;
+ var effect=stage.querySelector('[data-aura="'+key+'"]');
+ if(effect&&canMove()&&effect.animate){
+   pulse=effect.animate(cast[key].beat.map(function(opacity){return {opacity:opacity};}),{duration:cast[key].duration,easing:'ease-in-out'});
+ }
+}
+function aim(key){
+ if(preview===key)return;
+ preview=key;
+ light(key||active);
+}
+function select(key){
+ if(!cast[key])return;
+ active=key;
+ var item=cast[key];
+ controls.forEach(function(el){el.setAttribute('aria-expanded',String(el.dataset.encounter===key));});
+ watch.href='#'+(item.slug||key);
+ watch.dataset.encounter=key;
+ watch.textContent=key==='malachi'?'Watch Cry':key==='eumorphia'?'Watch Rise Up':key==='rider'?'Watch Midnight Rider':'Watch Sireve';
+ story.href='/legends/'+(item.slug||key)+'/';
+ story.setAttribute('aria-label','Read '+item.name+'’s story');
+ panel.hidden=false;
+ panel.querySelector('.cast-label').textContent=item.name;
+ panel.querySelector('.cast-line').textContent=item.line;
+ light(key);
+ if(key==='eumorphia')replyWithWings();
+ else restoreWings();
+ if(panel.getBoundingClientRect().bottom>window.innerHeight-8){
+   panel.scrollIntoView({behavior:canMove()?'smooth':'auto',block:'nearest'});
+ }
+}
+controls.forEach(function(el){
+ var key=el.dataset.encounter;
+ el.addEventListener('pointerenter',function(e){if(hover.matches&&e.pointerType==='mouse')aim(key);});
+ el.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')aim('');});
+ el.addEventListener('focus',function(){if(el.matches(':focus-visible'))aim(key);});
+ el.addEventListener('blur',function(){aim('');});
+ el.addEventListener('click',function(e){
+   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey){e.stopImmediatePropagation();return;}
+   e.preventDefault();
+   e.stopImmediatePropagation();
+   select(key);
+ });
+});
+watch.addEventListener('click',function(e){
+ if(!(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)&&window.btpPlaySong&&window.btpPlaySong(watch.dataset.encounter))e.preventDefault();
+});
+reduced.addEventListener('change',function(){if(reduced.matches){if(pulse)pulse.cancel();restoreWings();}});
+document.getElementById('motion').addEventListener('click',function(){if(pulse)pulse.cancel();restoreWings();});
+prompt.textContent='Tap a character to meet them.';
 })();
 </script>
 </body></html>
