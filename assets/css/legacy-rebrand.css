@@ -1,0 +1,97 @@
+/* Restyle of the restored author and book pages (legacy-page) to the BTP Records signature look.
+   Loads after music-site.css, roots.css and fan-notes.css. */
+body.legacy-page {
+  background: #000 !important;
+  background-image: none !important;
+  color: #f6eab7 !important;
+  font-family: "Source Sans 3", "Avenir Next", "Segoe UI", sans-serif !important;
+}
+body.legacy-page main, body.legacy-page section, body.legacy-page article, body.legacy-page .wrap,
+body.legacy-page .hero, body.legacy-page header {
+  background-color: transparent;
+  color: #f6eab7;
+}
+body.legacy-page h1, body.legacy-page h2, body.legacy-page h3, body.legacy-page h4 {
+  font-family: "Rye", "Rockwell", Georgia, serif !important;
+  font-weight: 400 !important;
+  color: #f6eab7 !important;
+  letter-spacing: 0.01em !important;
+}
+body.legacy-page p, body.legacy-page li, body.legacy-page dd, body.legacy-page dt, body.legacy-page label,
+body.legacy-page td, body.legacy-page th, body.legacy-page blockquote, body.legacy-page summary {
+  color: #f6eab7;
+}
+body.legacy-page a { color: #f6eab7; text-decoration-color: #e00a06; text-underline-offset: 0.18em; }
+body.legacy-page a:hover { color: #fff6cf; }
+body.legacy-page :focus-visible { outline: 3px solid #f6eab7; outline-offset: 3px; box-shadow: 0 0 0 6px #e00a06; }
+body.legacy-page .eyebrow, body.legacy-page .kicker { color: #d8cda2 !important; }
+
+/* Top music banner and nav */
+body.legacy-page aside[aria-label="Official music website"] { background: #0b0b0b !important; color: #f6eab7 !important; border-bottom: 1px solid #3a3322; }
+body.legacy-page aside[aria-label="Official music website"] a { color: #f6eab7 !important; }
+body.legacy-page .site-nav, body.legacy-page header.site-header {
+  background: #000 !important;
+  border-bottom: 2px solid #e00a06 !important;
+  color: #f6eab7 !important;
+}
+body.legacy-page .artist-brand { font-family: "Rye", Georgia, serif !important; color: #f6eab7 !important; font-weight: 400 !important; }
+body.legacy-page .artist-brand span { font-family: "Yellowtail", cursive !important; color: #f6eab7 !important; letter-spacing: 0.02em !important; text-transform: none; }
+body.legacy-page .nav-links a { color: #f6eab7 !important; }
+body.legacy-page .nav-listen { border-color: #f6eab7 !important; color: #f6eab7 !important; background: transparent !important; }
+body.legacy-page nav[aria-label="Breadcrumb"], body.legacy-page .legacy-page [aria-label="Breadcrumb"] { color: #d8cda2 !important; }
+body.legacy-page nav[aria-label="Breadcrumb"] a { color: #f6eab7 !important; }
+
+/* Hero */
+body.legacy-page header.hero, body.legacy-page .hero {
+  background: #000 !important;
+  background-image: none !important;
+  color: #f6eab7 !important;
+  border-bottom: 1px solid #3a3322;
+}
+body.legacy-page .hero h1::after {
+  content: "";
+  display: block;
+  width: min(340px, 80%);
+  height: 14px;
+  margin-top: 0.35rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M6 19 C 90 6, 210 4, 330 9 C 356 10, 378 12, 395 15 C 372 17, 350 16, 326 15 C 210 12, 100 15, 6 24 Z' fill='%23e00a06'/%3E%3C/svg%3E") left center / 100% 100% no-repeat;
+}
+body.legacy-page .hero p { color: #f6eab7 !important; }
+
+/* Cards, notes, buttons */
+body.legacy-page .note, body.legacy-page .card, body.legacy-page .book-tile, body.legacy-page .panel,
+body.legacy-page details, body.legacy-page .callout, body.legacy-page .fan-notes {
+  background: #0b0b0b !important;
+  background-image: none !important;
+  color: #f6eab7 !important;
+  border-color: #3a3322 !important;
+}
+body.legacy-page .note { border-left: 4px solid #e00a06 !important; }
+body.legacy-page .btn, body.legacy-page a.btn, body.legacy-page button {
+  background: #f6eab7 !important;
+  background-image: none !important;
+  color: #000 !important;
+  border: 2px solid #f6eab7 !important;
+  border-radius: 3px !important;
+  box-shadow: 3px 3px 0 #e00a06 !important;
+  font-weight: 700;
+}
+body.legacy-page input, body.legacy-page textarea, body.legacy-page select {
+  background: #000 !important;
+  color: #f6eab7 !important;
+  border: 1px solid #b8ac80 !important;
+}
+body.legacy-page img { border-color: #3a3322; }
+
+/* Footer */
+body.legacy-page .site-footer, body.legacy-page footer {
+  background: #000 !important;
+  background-image: none !important;
+  color: #f6eab7 !important;
+  border-top: 2px solid #e00a06 !important;
+}
+body.legacy-page .site-footer a, body.legacy-page footer a, body.legacy-page .footer-artist { color: #f6eab7 !important; }
+body.legacy-page .footer-artist { font-family: "Rye", Georgia, serif !important; }
+body.legacy-page .footer-top img { filter: none; }
+body.legacy-page .artist-brand span { font-size: 0.95rem !important; line-height: 1.1 !important; color: #f6eab7 !important; margin-top: 0.1rem !important; }
+body.legacy-page .site-nav { flex-wrap: wrap; }
