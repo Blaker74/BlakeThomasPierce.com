@@ -13,6 +13,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://blakethomaspierce.com/songs/nobody-to-somebody/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://blakethomaspierce.com/songs/sikeston/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://blakethomaspierce.com/songs/all-yall/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -20,7 +32,7 @@
     <video:video>
       <video:thumbnail_loc>https://blakethomaspierce.com/assets/img/all-yall.webp</video:thumbnail_loc>
       <video:title>All Y'all</video:title>
-      <video:description>All Y'all is an upbeat country and Americana tribute from Blake Thomas Pierce to the hardworking, everyday people of the Missouri Bootheel. The new release from BTP Records.</video:description>
+      <video:description>All Y'all is an upbeat country and Americana tribute from Blake Thomas Pierce to the hardworking, everyday people of the Missouri Bootheel. Released by BTP Records.</video:description>
       <video:player_loc>https://www.youtube-nocookie.com/embed/G08eauGql9U</video:player_loc>
       <video:duration>242</video:duration>
       <video:publication_date>2027-01-02</video:publication_date>
