@@ -626,3 +626,59 @@ html body.home-page .twin-card .hh-head h2 { text-wrap: balance; }
 @media (max-width: 850px) {
   html body.home-page .twin-card .hh-text .hh-head h2 { font-size: clamp(1.9rem, 8vw, 3rem); }
 }
+
+
+/* ---------- Three featured songs: All Y'all ---------- */
+body [data-youtube][hidden], body [data-youtube-container][hidden], body [data-before-youtube][hidden] { display: none !important; }
+html body.home-page .triple-feature .twin-wrap { width: min(1380px, calc(100% - 2rem)); }
+@media (min-width: 1051px) {
+  html body.home-page .triple-feature .twin-grid,
+  html body.home-page .triple-feature .twin-videos { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; }
+  html body.home-page .triple-feature .twin-card { padding: 1.1rem 1rem 1rem; }
+  html body.home-page .triple-feature .twin-card .hh-text h2,
+  html body.home-page .triple-feature .twin-card .hh-head h2 { font-size: clamp(1.75rem, 2.4vw, 2.15rem); }
+  html body.home-page .triple-feature .twin-card .hh-head .hh-kicker { letter-spacing: .04em; flex-wrap: wrap; gap: .15rem; }
+  html body.home-page .triple-feature .twin-card .hh-quote { font-size: 1.5rem; }
+  html body.home-page .triple-feature .twin-card .hh-actions .button { font-size: .92rem; padding: .65rem .3rem; }
+  html body.home-page .triple-feature #all-yall-featured .hh-actions .hh-secondary { grid-column: 1 / -1; }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  html body.home-page .triple-feature .twin-grid,
+  html body.home-page .triple-feature .twin-videos { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body.home-page .triple-feature .twin-card { grid-row: auto; grid-template-rows: auto; }
+  html body.home-page .triple-feature #all-yall-featured,
+  html body.home-page .triple-feature #all-yall-audio { grid-column: 1 / -1; }
+  html body.home-page .triple-feature .twin-card .hh-actions .button { grid-column: 1 / -1; }
+}
+@media (max-width: 850px) {
+  .brand-songs { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+  .brand-song-link, body.home-page .brand-song-link { flex-direction: column; justify-content: center; text-align: center; gap: .3rem; padding: .4rem .25rem; font-size: .8rem; }
+  .brand-song-link img { width: 38px; height: 38px; }
+  html body.home-page .triple-feature #all-yall-featured .hh-actions .button { grid-column: 1 / -1; }
+}
+.local-audio-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; box-sizing: border-box; background: #000; border: 2px solid var(--btp-cream); box-shadow: 5px 5px 0 var(--btp-red); border-radius: 3px; margin-right: 5px; }
+.song-video .local-audio-frame { width: min(100% - 5px,980px); margin-bottom: 5px; }
+html body.home-page .triple-feature .local-audio-frame { display: flex; width: auto; margin-inline: 0 5px; }
+.local-audio-cover { display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: contain; }
+.local-audio { display: block; width: 100%; max-width: 100%; min-height: 48px; color-scheme: dark; }
+@media (max-width: 850px) {
+  html body.home-page .triple-feature .local-audio-frame { aspect-ratio: auto; }
+  .local-audio-cover { display: none; }
+}
+.related-songs { flex-direction: column; }
+@media (min-width: 1101px) {
+  .featured-list, .featured-guide { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 851px) {
+  html body.home-page #song-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+
+html body.home-page .triple-feature .twin-videos .hh-video { grid-area: auto; }
+@media (min-width: 851px) and (max-width: 1050px) {
+  html body.home-page .triple-feature .twin-videos #all-yall-audio { grid-column: 1 / -1; }
+}
+@media (min-width: 1051px) {
+  html body.home-page .triple-feature .twin-videos .hh-video-label { font-size: .76rem; letter-spacing: .06em; }
+  html body.home-page .triple-feature #all-yall-audio .local-audio-frame { padding: .75rem; justify-content: center; }
+  html body.home-page .triple-feature .twin-card .hh-byline { text-wrap: balance; font-size: .95rem; }
+}
