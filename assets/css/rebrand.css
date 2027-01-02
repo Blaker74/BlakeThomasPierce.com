@@ -684,3 +684,87 @@ html body.home-page .triple-feature .twin-videos .hh-video { grid-area: auto; }
 }
 
 .song-video .local-audio-secondary { margin-top: 1rem; }
+
+/* ---------- Four featured songs: Sikeston ---------- */
+html body.home-page .quad-feature .twin-wrap { width: min(1280px, calc(100% - 2rem)); }
+@media (min-width: 851px) {
+  html body.home-page .quad-feature .twin-grid,
+  html body.home-page .quad-feature .twin-videos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+  html body.home-page .quad-feature .twin-grid .twin-card { grid-column: auto; grid-row: span 3; grid-template-rows: subgrid; padding: 1.25rem 1.25rem 1rem; }
+  html body.home-page .quad-feature .twin-videos .hh-video { grid-column: auto; }
+  html body.home-page .quad-feature .twin-card .hh-text h2,
+  html body.home-page .quad-feature .twin-card .hh-head h2 { font-size: clamp(2rem, 3.25vw, 3rem); }
+  html body.home-page .quad-feature .twin-card .hh-quote { font-size: 1.7rem; }
+  html body.home-page .quad-feature .twin-card .hh-actions .button { font-size: 1rem; padding: .65rem .5rem; }
+  html body.home-page .quad-feature .twin-card .hh-byline { font-size: 1rem; }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  html body.home-page .quad-feature .twin-card .hh-actions .button { grid-column: auto; }
+  html body.home-page .quad-feature .twin-card .hh-actions .hh-primary { grid-column: 1 / -1; }
+}
+@media (min-width: 1051px) {
+  html body.home-page .quad-feature .twin-card .hh-actions .hh-secondary { grid-column: auto; }
+  html body.home-page .quad-feature #sikeston-featured .hh-actions .hh-secondary,
+  html body.home-page .quad-feature #all-yall-featured .hh-actions .hh-secondary { grid-column: 1 / -1; }
+}
+@media (max-width: 850px) {
+  .brand-songs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html body.home-page .quad-feature .twin-card .hh-actions .button { grid-column: auto; }
+  html body.home-page .quad-feature .twin-card .hh-actions .hh-primary { grid-column: 1 / -1; }
+}
+html body.home-page .quad-feature #sikeston-audio .local-audio-frame { padding: 1rem; justify-content: center; }
+@media (min-width: 851px) and (max-width: 1050px) {
+  html body.home-page .quad-feature.triple-feature #all-yall-featured,
+  html body.home-page .quad-feature.triple-feature #all-yall-audio { grid-column: auto; }
+}
+
+/* ---------- Five featured songs: Nobody to Somebody ---------- */
+html body.home-page .five-feature .twin-wrap { width: min(1380px, calc(100% - 2rem)); }
+@media (min-width: 1051px) {
+  html body.home-page .five-feature .twin-grid,
+  html body.home-page .five-feature .twin-videos { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1.25rem; }
+  html body.home-page .five-feature .twin-grid .twin-card { grid-column: span 2; padding: 1.1rem 1rem 1rem; }
+  html body.home-page .five-feature .twin-videos .hh-video { grid-column: span 2; }
+  html body.home-page .five-feature .twin-grid .twin-card:nth-child(4) { grid-column: 2 / span 2; }
+  html body.home-page .five-feature .twin-grid .twin-card:nth-child(5) { grid-column: 4 / span 2; }
+  html body.home-page .five-feature .twin-videos .hh-video:nth-child(4) { grid-column: 2 / span 2; }
+  html body.home-page .five-feature .twin-videos .hh-video:nth-child(5) { grid-column: 4 / span 2; }
+  html body.home-page .five-feature .twin-card .hh-text h2,
+  html body.home-page .five-feature .twin-card .hh-head h2 { font-size: clamp(1.75rem, 2.4vw, 2.15rem); }
+  html body.home-page .five-feature .twin-card .hh-quote { font-size: 1.5rem; }
+  html body.home-page .five-feature .twin-card .hh-byline { font-size: .95rem; text-wrap: balance; }
+  html body.home-page .five-feature .twin-card .hh-actions .button { font-size: .92rem; padding: .65rem .3rem; }
+  html body.home-page .five-feature .twin-card#nobody-to-somebody-featured .hh-actions .hh-secondary,
+  html body.home-page .five-feature .twin-card#sikeston-featured .hh-actions .hh-secondary,
+  html body.home-page .five-feature .twin-card#all-yall-featured .hh-actions .hh-secondary { grid-column: 1 / -1; }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  html body.home-page .five-feature .twin-grid,
+  html body.home-page .five-feature .twin-videos { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.25rem; }
+  html body.home-page .five-feature.triple-feature .twin-grid > .twin-card { grid-column: span 2; }
+  html body.home-page .five-feature.triple-feature .twin-videos > .hh-video { grid-column: span 2; }
+  html body.home-page .five-feature.triple-feature .twin-grid > .twin-card:nth-child(5),
+  html body.home-page .five-feature.triple-feature .twin-videos > .hh-video:nth-child(5) { grid-column: 2 / span 2; }
+  html body.home-page .five-feature .twin-card .hh-text h2,
+  html body.home-page .five-feature .twin-card .hh-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.3rem); }
+}
+@media (max-width: 850px) {
+  html body.home-page .brand-songs > .brand-song-link:last-child { grid-column: 1 / -1; flex-direction: row; }
+}
+@media (min-width: 1101px) {
+  html body.home-page #song-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  html body.home-page .five-feature.triple-feature .twin-grid > #nobody-to-somebody-featured,
+  html body.home-page .five-feature.triple-feature .twin-grid > #all-yall-featured,
+  html body.home-page .five-feature.triple-feature .twin-videos > #nobody-to-somebody-audio,
+  html body.home-page .five-feature.triple-feature .twin-videos > #all-yall-audio { grid-column: 1 / 3; }
+  html body.home-page .five-feature.triple-feature .twin-grid > #sikeston-featured,
+  html body.home-page .five-feature.triple-feature .twin-grid > #unknown-featured,
+  html body.home-page .five-feature.triple-feature .twin-videos > #sikeston-audio,
+  html body.home-page .five-feature.triple-feature .twin-videos > #unknown-in-missouri-video { grid-column: 3 / 5; }
+  html body.home-page .five-feature.triple-feature .twin-grid > #second-featured,
+  html body.home-page .five-feature.triple-feature .twin-videos > #breaker-video { grid-column: 2 / 4; }
+}
+
+.hh-video-audio { margin-top: .85rem; width: calc(100% - 5px); }
