@@ -766,3 +766,5 @@ html body.home-page .five-feature .twin-wrap { width: min(1380px, calc(100% - 2r
   html body.home-page .five-feature.triple-feature .twin-grid > #second-featured,
   html body.home-page .five-feature.triple-feature .twin-videos > #breaker-video { grid-column: 2 / 4; }
 }
+
+.hh-video-audio { margin-top: .85rem; width: calc(100% - 5px); }

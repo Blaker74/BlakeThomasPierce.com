@@ -27,7 +27,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rye.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sourcesans.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261231-unknown">
-<link rel="stylesheet" href="/assets/css/rebrand.css?v=20270102-five-songs">
+<link rel="stylesheet" href="/assets/css/rebrand.css?v=20270102-five-songs-yt">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,6 +99,12 @@
         "contentUrl": "https://blakethomaspierce.com/assets/audio/nobody-to-somebody.mp3",
         "encodingFormat": "audio/mpeg",
         "duration": "PT4M2S"
+      },
+      "sameAs": [
+        "https://youtu.be/Nt1HTipAJXY"
+      ],
+      "video": {
+        "@id": "https://blakethomaspierce.com/songs/nobody-to-somebody/#video"
       }
     },
     {
@@ -147,6 +153,20 @@
         "name": "Blake Thomas Pierce",
         "url": "https://blakethomaspierce.com/blake-thomas-pierce/"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://blakethomaspierce.com/songs/nobody-to-somebody/#video",
+      "name": "Nobody to Somebody – Blake Pierce (Official Audio)",
+      "description": "Nobody to Somebody is an upbeat pop-country gratitude anthem from Blake Thomas Pierce about a dirt-poor country boy from Sikeston, Missouri, whose songs travel across the sea, and his thanks to the people who helped make his dream real and shared his music. The new release from BTP Records.",
+      "thumbnailUrl": "https://blakethomaspierce.com/assets/img/nobody-to-somebody.webp",
+      "uploadDate": "2027-01-02",
+      "duration": "PT4M2S",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Nt1HTipAJXY",
+      "url": "https://youtu.be/Nt1HTipAJXY",
+      "publisher": {
+        "@id": "https://blakethomaspierce.com/#label"
+      }
     }
   ]
 }
@@ -177,16 +197,18 @@
     <div class="cover-col">
       <img src="/assets/img/nobody-to-somebody.webp" srcset="/assets/img/nobody-to-somebody-640.webp 640w, /assets/img/nobody-to-somebody.webp 1024w" sizes="(max-width: 640px) 90vw, 280px" width="1024" height="1024" alt="Nobody to Somebody cover artwork: cream and red lettering on a black background, with Blake Pierce and BTP Records above the title.">
       <p class="meta">Pop-country · 4:02 · January 2, 2027</p>
-      <!-- YouTube pending: replace PENDING in data-youtube with the 11-character YouTube video ID. See docs/nobody-to-somebody-youtube.md. -->
-      <div class="store-links" role="group" aria-label="Listen to Nobody to Somebody on other services" data-youtube-container hidden>
+      <div class="store-links" role="group" aria-label="Listen to Nobody to Somebody on other services" data-youtube-container>
         <p class="store-label">Listen on</p>
-        <a class="button listen-big" data-youtube="PENDING" hidden target="_blank" rel="noopener noreferrer">▶ Listen on YouTube</a>
+        <a class="button listen-big" href="https://youtu.be/Nt1HTipAJXY" data-youtube="Nt1HTipAJXY" target="_blank" rel="noopener noreferrer">▶ Listen on YouTube</a>
       </div>
     </div>
     <div>
       <section class="song-video" id="player" aria-labelledby="player-title">
         <h2 id="player-title">Official audio</h2>
-        <div class="local-audio-frame">
+        <div class="breaker-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/Nt1HTipAJXY" title="Nobody to Somebody official audio by Blake Thomas Pierce" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="local-audio-frame local-audio-secondary">
           <audio class="local-audio" controls playsinline preload="metadata" aria-label="Nobody to Somebody by Blake Pierce"><source src="/assets/audio/nobody-to-somebody.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
         </div>
       </section>

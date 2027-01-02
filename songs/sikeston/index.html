@@ -27,7 +27,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rye.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sourcesans.woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=20261231-unknown">
-<link rel="stylesheet" href="/assets/css/rebrand.css?v=20270102-five-songs">
+<link rel="stylesheet" href="/assets/css/rebrand.css?v=20270102-five-songs-yt">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -99,6 +99,12 @@
         "contentUrl": "https://blakethomaspierce.com/assets/audio/sikeston.mp3",
         "encodingFormat": "audio/mpeg",
         "duration": "PT4M28S"
+      },
+      "sameAs": [
+        "https://youtu.be/GfqFNlJjn68"
+      ],
+      "video": {
+        "@id": "https://blakethomaspierce.com/songs/sikeston/#video"
       }
     },
     {
@@ -147,6 +153,20 @@
         "name": "Blake Thomas Pierce",
         "url": "https://blakethomaspierce.com/blake-thomas-pierce/"
       }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://blakethomaspierce.com/songs/sikeston/#video",
+      "name": "Sikeston – Blake Pierce (Official Audio)",
+      "description": "Sikeston is a mid-tempo, nostalgic modern country and country-rock anthem from Blake Thomas Pierce about driving the back roads home to Sikeston, Missouri, and growing older together while home still feels the same. Released by BTP Records.",
+      "thumbnailUrl": "https://blakethomaspierce.com/assets/img/sikeston.webp",
+      "uploadDate": "2027-01-02",
+      "duration": "PT4M28S",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/GfqFNlJjn68",
+      "url": "https://youtu.be/GfqFNlJjn68",
+      "publisher": {
+        "@id": "https://blakethomaspierce.com/#label"
+      }
     }
   ]
 }
@@ -177,16 +197,18 @@
     <div class="cover-col">
       <img src="/assets/img/sikeston.webp" srcset="/assets/img/sikeston-640.webp 640w, /assets/img/sikeston.webp 1024w" sizes="(max-width: 640px) 90vw, 280px" width="1024" height="1024" alt="Sikeston cover artwork: cream and red lettering on a black background, with Blake Pierce and BTP Records above the title.">
       <p class="meta">Country / Country rock · 4:28 · January 2, 2027</p>
-      <!-- YouTube pending: replace PENDING in data-youtube with the 11-character YouTube video ID. See docs/sikeston-youtube.md. -->
-      <div class="store-links" role="group" aria-label="Listen to Sikeston on other services" data-youtube-container hidden>
+      <div class="store-links" role="group" aria-label="Listen to Sikeston on other services" data-youtube-container>
         <p class="store-label">Listen on</p>
-        <a class="button listen-big" data-youtube="PENDING" hidden target="_blank" rel="noopener noreferrer">▶ Listen on YouTube</a>
+        <a class="button listen-big" href="https://youtu.be/GfqFNlJjn68" data-youtube="GfqFNlJjn68" target="_blank" rel="noopener noreferrer">▶ Listen on YouTube</a>
       </div>
     </div>
     <div>
       <section class="song-video" id="player" aria-labelledby="player-title">
         <h2 id="player-title">Official audio</h2>
-        <div class="local-audio-frame">
+        <div class="breaker-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/GfqFNlJjn68" title="Sikeston official audio by Blake Thomas Pierce" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="local-audio-frame local-audio-secondary">
           <audio class="local-audio" controls playsinline preload="metadata" aria-label="Sikeston by Blake Pierce"><source src="/assets/audio/sikeston.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio>
         </div>
       </section>
